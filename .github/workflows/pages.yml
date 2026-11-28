@@ -1,33 +1,66 @@
-name: Deploy to GitHub Pages
-
-# Deploys the static site (no build step) to GitHub Pages.
-# One-time setup: Settings → Pages → Source: "GitHub Actions".
-# (Do NOT also enable "Deploy from a branch" — this workflow is the source.)
+name: Publish election coverage
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   workflow_dispatch:
-
+  schedule:
+    # GitHub schedules have a five-minute minimum and may be delayed.
+    - cron: '*/5 * 28-30 11 *'
+    - cron: '*/5 * 1-19 12 *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
-
 concurrency:
-  group: "pages"
+  group: election-publication
   cancel-in-progress: false
-
 jobs:
-  deploy:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify importer and application
+        run: |
+          node --check assets/js/app.js
+          node --test scripts/results.test.mjs
+      - name: Check election count window
+        id: window
+        run: |
+          today=$(date -u +%Y-%m-%d)
+          if [[ "$today" < "2026-11-28" || "$today" > "2026-12-19" ]]; then
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Retrieve verified results
+        # Prevent annual scheduled runs outside this election's count period.
+        if: github.event_name != 'schedule' || steps.window.outputs.active == 'true'
+        run: node scripts/fetch-results.mjs
+      - name: Save verified snapshot
+        run: |
+          if ! git diff --quiet -- data/results.json data/health.json; then
+            git config user.name victoria-decides-bot
+            git config user.email victoria-decides-bot@users.noreply.github.com
+            git add data/results.json data/health.json
+            git commit -m "Refresh verified election snapshot"
+            git push
+          fi
+      - name: Package public files only
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets data _site/
+          rm -f _site/data/manual-results*.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

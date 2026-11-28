@@ -1,394 +1,111 @@
-/* VICTORIA DECIDES — live updater (vanilla JS, no CDNs, no build step).
-   Polls data/results.json every 30s with cache-busting, updates the DOM in
-   place, animates seat changes and flashes new data. Never invents numbers:
-   when the feed has no results yet, it shows the honest pre-count state.
-   Layout mirrors the ABC 2026 results page structure (own branding/text).
-*/
-(function () {
-  'use strict';
-  var REFRESH_MS = 30000;
-  var COUNT_START = new Date('2026-11-28T18:00:00+11:00').getTime();
-  var PARTY = { LAB: { name: 'Labor', short: 'ALP', colour: '#E4002B' }, LIB: { name: 'Liberal', short: 'LIB', colour: '#0047AB' }, NAT: { name: 'Nationals', short: 'NAT', colour: '#006644' }, GRN: { name: 'Greens', short: 'GRN', colour: '#00A651' }, ONP: { name: 'One Nation', short: 'ONP', colour: '#FF7A00' }, IND: { name: 'Independent', short: 'IND', colour: '#9AA3B2' }, OTH: { name: 'Others', short: 'OTH', colour: '#6B7280' } };
-  /* Dashboard groupings (ABC-style): ALP, L/NP, GRN, ONP, OTH. */
-  var GROUPS = [
-    { key: 'ALP', label: 'ALP', codes: ['LAB'], colour: '#E4002B' },
-    { key: 'LNP', label: 'L/NP', codes: ['LIB', 'NAT'], colour: '#0047AB' },
-    { key: 'GRN', label: 'GRN', codes: ['GRN'], colour: '#00A651' },
-    { key: 'ONP', label: 'ONP', codes: ['ONP'], colour: '#FF7A00' },
-    { key: 'OTH', label: 'OTH', codes: ['IND', 'OTH'], colour: '#9AA3B2' }
-  ];
-  /* Extra minor parties for the "All parties" tab — 0s pre-count, no results invented. */
-  var MINORS = [
-    { code: 'FFP', name: 'Family First', colour: '#6B7280' },
-    { code: 'LCV', name: 'Legalise Cannabis', colour: '#6B7280' },
-    { code: 'LBT', name: 'Libertarian', colour: '#6B7280' },
-    { code: 'AJP', name: 'Animal Justice', colour: '#6B7280' },
-    { code: 'VS', name: 'Victorian Socialists', colour: '#6B7280' },
-    { code: 'DLP', name: 'Democratic Labour', colour: '#6B7280' },
-    { code: 'SFF', name: 'Shooters Fishers & Farmers', colour: '#6B7280' },
-    { code: 'ACP', name: 'Australian Citizens', colour: '#6B7280' },
-    { code: 'FUS', name: 'Fusion', colour: '#6B7280' }
-  ];
-  var state = { results: null, districts: null, prevGroupSeats: null, lastGood: null, countdown: null, tab: 'summary' };
-
-  function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function fmt(n) { return (n == null ? '—' : Number(n).toLocaleString('en-AU')); }
-  function pct(v) { return (v == null ? '—' : Number(v).toFixed(1) + '%'); }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-
-  function fmtTime(iso) {
-    if (!iso) return '—';
-    var d = new Date(iso);
-    if (isNaN(d)) return iso;
-    var aedt = d.toLocaleString('en-AU', { timeZone: 'Australia/Melbourne', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-    var bris = d.toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', hour: 'numeric', minute: '2-digit' });
-    return aedt + ' AEDT (' + bris + ' Brisbane)';
-  }
-
-  function fetchJSON(path) {
-    return fetch(path + '?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + path);
-      return r.json();
-    });
-  }
-
-  function setConn(ok, label) {
-    var n = $('conn-status');
-    n.textContent = label || (ok ? 'Connected — showing the latest data.' : 'Connection lost — showing last update.');
-    n.className = ok ? 'conn-ok' : 'conn-bad';
-  }
-
-  function copyLink(btn) {
-    var url = location.href;
-    function done() { if (btn) { var t = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = t; }, 1800); } }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, done); }
-    else { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
-  }
-
-  function shareResults() {
-    if (navigator.share) { navigator.share({ title: 'VICTORIA DECIDES — 2026 Victorian Election Live Results', url: location.href }).catch(function () {}); }
-    else { copyLink($('share-btn')); }
-  }
-
-  function renderStatus(r) {
-    var live = r.status === 'live' || r.status === 'counting';
-    $('live-label').textContent = live ? 'LIVE' : (r.status === 'pre-count' ? 'PRE-COUNT' : String(r.status).toUpperCase());
-    $('live-label').parentElement.classList.toggle('live', live);
-    $('banner-title').textContent = live ? 'LIVE RESULTS — VEC' : (r.status_label || 'PRE-COUNT — POLLING PROJECTION ONLY');
-    $('banner-text').textContent = live
-      ? 'Counting is under way. Figures below are the VEC\'s published counts as at the last update. Unofficial until declared by the VEC.'
-      : 'Polls close 6pm AEDT (5pm Brisbane) on Saturday 28 November. No votes have been counted yet. The figures below are polls and a projection — they are not results.';
-    $('status-banner').classList.toggle('live', live);
-    $('count-status').textContent = live ? 'Counting under way' : 'Awaiting the count';
-    var t = fmtTime(r.last_updated);
-    $('last-updated').textContent = t;
-    $('footer-updated').textContent = t;
-    $('updated-inline').textContent = t;
-    $('dash-updated').textContent = t;
-  }
-
-  /* --- Dashboard: five ABC-style seat bars with the 45-to-win marker --- */
-  function groupSeats(r, codes) {
-    return codes.reduce(function (s, c) { return s + ((r.seats && r.seats[c]) || 0); }, 0);
-  }
-
-  function renderDashboard(r) {
-    var total = r.seats_total || 88;
-    $('pct-counted-big').textContent = pct(r.percent_counted);
-    var called = r.seats_called != null ? r.seats_called : 0;
-    $('seats-in-doubt').textContent = String(total - called);
-    var wrap = $('dash-bars'); wrap.innerHTML = '';
-    GROUPS.forEach(function (g) {
-      var seats = groupSeats(r, g.codes);
-      var changed = state.prevGroupSeats && state.prevGroupSeats[g.key] !== seats;
-      var row = el('div', 'dash-row' + (changed ? ' flash' : ''));
-      var pill = el('span', 'party-pill', g.label);
-      pill.style.background = g.colour;
-      row.appendChild(pill);
-      row.appendChild(el('span', 'dash-num', String(seats)));
-      var track = el('div', 'dash-track');
-      var fill = el('div', 'dash-fill');
-      fill.style.width = (seats / total * 100) + '%';
-      fill.style.background = g.colour;
-      track.appendChild(fill);
-      track.appendChild(el('span', 'win-marker'));
-      track.setAttribute('role', 'img');
-      track.setAttribute('aria-label', g.label + ': ' + seats + ' seats');
-      row.appendChild(track);
-      wrap.appendChild(row);
-    });
-    var next = {};
-    GROUPS.forEach(function (g) { next[g.key] = groupSeats(r, g.codes); });
-    state.prevGroupSeats = next;
-    var proj = r.projection;
-    $('projection-note').textContent = (r.status === 'pre-count' && proj)
-      ? 'Projection: ' + proj.label + ' — ' + (proj.note || '') + ' (' + (proj.pollster || 'polling') + ').'
-      : 'Seat totals are VEC counts as at the last update. 45 seats are needed for a majority.';
-    var polls = $('polls-body');
-    if (proj) {
-      polls.innerHTML = '<p><strong>' + esc(proj.label || 'Polling projection') + '.</strong> ' + esc(proj.note || '') + '</p>'
-        + '<p>YouGov MRP primary vote: Coalition ' + (proj.primary_vote_pct ? proj.primary_vote_pct.COAL : '—') + '%, Labor ' + (proj.primary_vote_pct ? proj.primary_vote_pct.LAB : '—') + '%, One Nation ' + (proj.primary_vote_pct ? proj.primary_vote_pct.ONP : '—') + '%, Greens ' + (proj.primary_vote_pct ? proj.primary_vote_pct.GRN : '—') + '%; two-party-preferred Coalition ' + (proj.tpp_pct ? proj.tpp_pct.COAL : '—') + '–' + (proj.tpp_pct ? proj.tpp_pct.LAB : '—') + '. '
-        + 'Resolve (The Age) final poll: Coalition ' + (proj.resolve_primary_vote_pct ? proj.resolve_primary_vote_pct.COAL : '—') + '%, One Nation ' + (proj.resolve_primary_vote_pct ? proj.resolve_primary_vote_pct.ONP : '—') + '%, Labor ' + (proj.resolve_primary_vote_pct ? proj.resolve_primary_vote_pct.LAB : '—') + '%, Greens ' + (proj.resolve_primary_vote_pct ? proj.resolve_primary_vote_pct.GRN : '—') + '%. '
-        + 'Pollster: ' + esc(proj.pollster || '') + '. These are polls — not votes, not results.</p>';
-    }
-  }
-
-  /* --- Party Totals table: Summary / All parties tabs --- */
-  function sumParts(parts, get) {
-    var vals = parts.map(get).filter(function (v) { return v != null; });
-    return vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) : null;
-  }
-  function partyRow(r, name, colour, codes) {
-    var baseSeats = (r.baseline_2022 && r.baseline_2022.seats) || {};
-    var basePct = (r.baseline_2022 && r.baseline_2022.primary_vote_pct) || {};
-    var p = sumParts(codes, function (c) { return r.primary_vote_pct ? r.primary_vote_pct[c] : null; });
-    var votes = (p != null && r.votes_counted) ? Math.round(p / 100 * r.votes_counted) : null;
-    var swing = sumParts(codes, function (c) { return r.primary_vote_swing_vs_2022 ? r.primary_vote_swing_vs_2022[c] : null; });
-    var seats = codes.reduce(function (s, c) { return s + ((r.seats && r.seats[c]) || 0); }, 0);
-    var base = codes.reduce(function (s, c) { return s + (baseSeats[c] || 0); }, 0);
-    void basePct;
-    return { name: name, colour: colour, pct: p, votes: votes, swing: swing, seats: seats, changed: seats - base };
-  }
-
-  function renderPartyTotals(r) {
-    var rows;
-    if (state.tab === 'summary') {
-      rows = [
-        partyRow(r, 'Labor Party', '#E4002B', ['LAB']),
-        partyRow(r, 'Coalition', '#0047AB', ['LIB', 'NAT']),
-        partyRow(r, 'One Nation', '#FF7A00', ['ONP']),
-        partyRow(r, 'The Greens', '#00A651', ['GRN']),
-        partyRow(r, 'Others', '#9AA3B2', ['IND', 'OTH'])
-      ];
-    } else {
-      rows = [
-        partyRow(r, 'Liberal', '#0047AB', ['LIB']),
-        partyRow(r, 'National', '#006644', ['NAT']),
-        partyRow(r, 'Labor', '#E4002B', ['LAB']),
-        partyRow(r, 'Greens', '#00A651', ['GRN']),
-        partyRow(r, 'One Nation', '#FF7A00', ['ONP'])
-      ].concat(MINORS.map(function (m) { return partyRow(r, m.name, m.colour, [m.code]); }))
-        .concat([partyRow(r, 'Independents', '#9AA3B2', ['IND'])]);
-    }
-    var tb = $('party-table-body'); tb.innerHTML = '';
-    rows.forEach(function (row) {
-      var tr = document.createElement('tr');
-      var nameTd = document.createElement('td');
-      var nm = el('span', 'party-name', row.name); nm.style.color = row.colour;
-      nameTd.appendChild(nm); tr.appendChild(nameTd);
-      var barTd = document.createElement('td');
-      var track = el('div', 'vote-track'); var fill = el('div', 'vote-fill');
-      fill.style.width = (row.pct != null ? Math.min(100, row.pct) : 0) + '%'; fill.style.background = row.colour;
-      track.appendChild(fill); barTd.appendChild(track); tr.appendChild(barTd);
-      tr.appendChild(el('td', null, row.votes != null ? fmt(row.votes) : '—'));
-      tr.appendChild(el('td', null, pct(row.pct)));
-      tr.appendChild(el('td', null, row.swing != null ? (row.swing > 0 ? '+' : '') + row.swing.toFixed(1) : '—'));
-      var seatsTd = el('td', null, String(row.seats)); seatsTd.style.fontWeight = '800'; tr.appendChild(seatsTd);
-      tr.appendChild(el('td', null, row.changed > 0 ? '+' + row.changed : String(row.changed)));
-      tb.appendChild(tr);
-    });
-    /* TPP (kept — ours is better than ABC's page, which has none). */
-    var tpp = r.tpp_pct || {};
-    var lab = tpp.LAB, coal = tpp.COAL;
-    $('tpp-lab').style.width = (lab != null ? lab : 50) + '%';
-    $('tpp-coal').style.width = (coal != null ? coal : 50) + '%';
-    $('tpp-lab-label').textContent = 'LAB ' + (lab != null ? lab.toFixed(1) + '%' : '—');
-    $('tpp-coal-label').textContent = 'COAL ' + (coal != null ? coal.toFixed(1) + '%' : '—');
-    $('tpp-note').textContent = (lab != null) ? 'Two-party-preferred, as counted so far.' : 'Labor vs Liberal–National Coalition. Awaiting the count.';
-    var kew = (r.key_seats || []).find(function (k) { return k.district === 'Kew'; });
-    if (kew) $('kew-status').textContent = 'Kew (LIB ' + kew.margin_2022 + '% in 2022): awaiting count';
-  }
-
-  /* --- Key seats, grouped Labor / Coalition --- */
-  function renderKeySeats(r) {
-    var wrap = $('key-seats-list'); wrap.innerHTML = '';
-    var byName = {};
-    (r.districts || []).forEach(function (x) { byName[x.name] = x; });
-    var groups = [
-      { id: 'key-labor', title: 'Labor', seats: (r.key_seats || []).filter(function (k) { return k.holder_2022 === 'LAB'; }) },
-      { id: 'key-coalition', title: 'Coalition', seats: (r.key_seats || []).filter(function (k) { return k.holder_2022 === 'LIB' || k.holder_2022 === 'NAT'; }) }
-    ];
-    groups.forEach(function (g) {
-      if (!g.seats.length) return;
-      var div = el('div', 'key-group'); div.id = g.id;
-      div.appendChild(el('h3', null, g.title + ' (' + g.seats.length + ')'));
-      g.seats.forEach(function (k) {
-        var holder = PARTY[k.holder_2022] || PARTY.OTH;
-        var seat = el('div', 'key-seat');
-        var block = el('span', 'key-block'); block.style.background = holder.colour; seat.appendChild(block);
-        var body = el('div');
-        body.appendChild(el('h4', null, k.district));
-        var pill = el('span', 'margin-pill', (holder.short || k.holder_2022) + ' ' + k.margin_2022.toFixed(1) + '%');
-        pill.style.background = holder.colour; body.appendChild(pill);
-        body.appendChild(el('p', null, holder.name + ' held in 2022 vs ' + (PARTY[k.opponent_2022] ? PARTY[k.opponent_2022].name : k.opponent_2022) + ' · margin ' + k.margin_2022.toFixed(2) + '%'));
-        if (k.note) body.appendChild(el('p', null, k.note));
-        var res = byName[k.district];
-        body.appendChild(el('p', null, res && res.leader_2026 ? '2026 leader: ' + res.leader_2026 + ' (' + (res.percent_counted != null ? res.percent_counted + '%' : '—') + ' counted)' : '2026: awaiting count'));
-        seat.appendChild(body);
-        div.appendChild(seat);
-      });
-      wrap.appendChild(div);
-    });
-  }
-
-  /* --- Electorates: search/filters/sort + A–Z letter groups --- */
-  function filteredDistricts(r) {
-    var list = (state.districts && state.districts.districts) || [];
-    var byName = {};
-    (r.districts || []).forEach(function (x) { byName[x.name] = x; });
-    var q = ($('search').value || '').toLowerCase();
-    var fp = $('filter-party').value, fr = $('filter-region').value, fs = $('filter-status').value, sort = $('sort-by').value;
-    var rows = list.filter(function (d) {
-      var live = byName[d.name] || {};
-      var status = live.status || 'awaiting';
-      if (q && d.name.toLowerCase().indexOf(q) === -1) return false;
-      if (fp && d.holder_2022 !== fp) return false;
-      if (fr && d.region !== fr) return false;
-      if (fs && status !== fs) return false;
-      return true;
-    });
-    rows.sort(function (a, b) {
-      if (sort === 'name') return a.name.localeCompare(b.name);
-      if (sort === 'counted') return ((byName[b.name] || {}).percent_counted || 0) - ((byName[a.name] || {}).percent_counted || 0);
-      return (a.margin_2022 == null ? 99 : a.margin_2022) - (b.margin_2022 == null ? 99 : b.margin_2022);
-    });
-    return { rows: rows, byName: byName };
-  }
-
-  function renderElectorates(r) {
-    var data = filteredDistricts(r);
-    var rows = data.rows, byName = data.byName;
-    $('district-count').textContent = rows.length + ' of 88 districts shown.';
-    var groups = $('electorate-groups'); groups.innerHTML = '';
-    var letters = {};
-    rows.forEach(function (d) { var L = d.name.charAt(0).toUpperCase(); (letters[L] = letters[L] || []).push(d); });
-    Object.keys(letters).sort().forEach(function (L) {
-      groups.appendChild(el('h3', 'letter-head', L)).id = 'letter-' + L;
-      var wrap = el('div', 'table-wrap');
-      var table = el('table', 'elec-table');
-      table.innerHTML = '<thead><tr><th>Electorate</th><th>Party</th><th>Margin</th></tr></thead>';
-      var tb = document.createElement('tbody');
-      letters[L].forEach(function (d) {
-        var live = byName[d.name] || {};
-        var holder = PARTY[d.holder_2022] || PARTY.OTH;
-        var tr = document.createElement('tr');
-        tr.id = 'district-' + slug(d.name);
-        var nameTd = document.createElement('td');
-        nameTd.style.borderLeftColor = holder.colour;
-        var a = document.createElement('a'); a.href = '#district-' + slug(d.name); a.textContent = d.name;
-        nameTd.appendChild(a);
-        if (live.leader_2026) {
-          nameTd.appendChild(document.createElement('br'));
-          nameTd.appendChild(el('span', 'muted', '2026: ' + live.leader_2026 + ' leading' + (live.percent_counted != null ? ' · ' + live.percent_counted + '% counted' : '')));
-        } else if (d.member_2022) {
-          nameTd.appendChild(document.createElement('br'));
-          nameTd.appendChild(el('span', 'muted', d.member_2022 + ' (2022)'));
-        }
-        tr.appendChild(nameTd);
-        var partyTd = document.createElement('td');
-        var tag = el('span', 'party-tag', holder.short || d.holder_2022);
-        tag.style.background = holder.colour; partyTd.appendChild(tag); tr.appendChild(partyTd);
-        var marginTd = document.createElement('td');
-        marginTd.appendChild(el('span', 'margin-num', d.margin_2022 != null ? d.margin_2022.toFixed(1) + '%' : '—'));
-        if (d.opponent_2022 === 'GRN' || d.opponent_2022 === 'IND') {
-          marginTd.appendChild(el('span', 'vs-note', 'vs ' + (PARTY[d.opponent_2022] ? PARTY[d.opponent_2022].short : d.opponent_2022)));
-        }
-        tr.appendChild(marginTd);
-        tb.appendChild(tr);
-      });
-      table.appendChild(tb); wrap.appendChild(table); groups.appendChild(wrap);
-    });
-  }
-
-  function renderCouncil(r) {
-    var wrap = $('council-regions'); wrap.innerHTML = '';
-    ((r.council && r.council.regions) || []).forEach(function (reg) {
-      wrap.appendChild(el('li', null, reg + ' — 5 seats'));
-    });
-  }
-
-  function renderAll() {
-    if (!state.results) return;
-    renderStatus(state.results);
-    renderDashboard(state.results);
-    renderPartyTotals(state.results);
-    renderKeySeats(state.results);
-    renderElectorates(state.results);
-    renderCouncil(state.results);
-  }
-
-  function tickCountdown() {
-    var now = Date.now(), diff = COUNT_START - now;
-    var label = $('countdown-label'), val = $('countdown');
-    if (diff > 0) {
-      var h = Math.floor(diff / 3600000), m = Math.floor(diff % 3600000 / 60000), s = Math.floor(diff % 60000 / 1000);
-      label.textContent = 'Counting starts in'; val.textContent = h + 'h ' + String(m).padStart(2, '0') + 'm ' + String(s).padStart(2, '0') + 's';
-    } else {
-      label.textContent = 'Counting started'; val.textContent = 'Live now';
-    }
-    var remain = REFRESH_MS - (Date.now() % REFRESH_MS);
-    $('refresh-in').textContent = Math.ceil(remain / 1000) + 's';
-  }
-
-  function load(announce) {
-    fetchJSON('data/results.json').then(function (r) {
-      state.results = r; state.lastGood = new Date();
-      setConn(true);
-      renderAll();
-      if (announce) { /* seat-change flash is handled in renderDashboard */ }
-    }).catch(function (err) {
-      setConn(false, 'Connection lost — showing last update at ' + (state.lastGood ? state.lastGood.toLocaleTimeString('en-AU') : '—') + '.');
-    });
-  }
-
-  function setTab(tab) {
-    state.tab = tab;
-    $('tab-summary').classList.toggle('active', tab === 'summary');
-    $('tab-all').classList.toggle('active', tab === 'all');
-    $('tab-summary').setAttribute('aria-selected', tab === 'summary' ? 'true' : 'false');
-    $('tab-all').setAttribute('aria-selected', tab === 'all' ? 'true' : 'false');
-    renderAll();
-  }
-
-  function init() {
-    $('share-url').textContent = location.href;
-    var parties = new Set(), regions = new Set(), letters = new Set();
-    fetchJSON('data/districts.json').then(function (d) {
-      state.districts = d;
-      d.districts.forEach(function (x) {
-        if (x.holder_2022) parties.add(x.holder_2022);
-        if (x.region) regions.add(x.region);
-        if (x.name) letters.add(x.name.charAt(0).toUpperCase());
-      });
-      var fp = $('filter-party'); Array.from(parties).sort().forEach(function (c) { var o = el('option', null, PARTY[c].name); o.value = c; fp.appendChild(o); });
-      var fr = $('filter-region'); Array.from(regions).sort().forEach(function (reg) { var o = el('option', null, reg); o.value = reg; fr.appendChild(o); });
-      var nav = $('letter-nav');
-      Array.from(letters).sort().forEach(function (L) {
-        var a = document.createElement('a'); a.href = '#letter-' + L; a.className = 'letter-btn'; a.textContent = L; nav.appendChild(a);
-      });
-      renderAll();
-    }).catch(function () { /* electorates list simply stays empty until the file loads */ });
-    ['search', 'filter-party', 'filter-region', 'filter-status', 'sort-by'].forEach(function (id) {
-      $(id).addEventListener('input', renderAll);
-      $(id).addEventListener('change', renderAll);
-    });
-    $('refresh-btn').addEventListener('click', function () { load(true); });
-    $('copy-link-btn').addEventListener('click', function () { copyLink(this); });
-    $('share-btn').addEventListener('click', shareResults);
-    $('share-results-btn').addEventListener('click', shareResults);
-    $('tab-summary').addEventListener('click', function () { setTab('summary'); });
-    $('tab-all').addEventListener('click', function () { setTab('all'); });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
-      a.addEventListener('click', function () {
-        Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (x) { x.classList.remove('active'); });
-        a.classList.add('active');
-      });
-    });
-    state.countdown = setInterval(tickCountdown, 1000); tickCountdown();
-    load(false);
-    setInterval(function () { load(true); }, REFRESH_MS);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), fmt=v=>v==null?'—':Number(v).toLocaleString('en-AU'), pct=v=>v==null?'—':Number(v).toFixed(1)+'%', esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={LAB:{name:'Labor',css:'lab'},LIB:{name:'Liberal',css:'coal'},NAT:{name:'Nationals',css:'grn'},COAL:{name:'Coalition',css:'coal'},GRN:{name:'Greens',css:'grn'},ONP:{name:'One Nation',css:'onp'},IND:{name:'Independent',css:'oth'},OTH:{name:'Others',css:'oth'}};
+const groups=[['Labor',['LAB'],'lab'],['Coalition',['COAL','LIB','NAT'],'coal'],['Greens',['GRN'],'grn'],['One Nation',['ONP'],'onp'],['Others',['OTH','IND'],'oth']];
+let result=null,health=null,base=[],saved=[],view='summary',mapView='live',selected=null,busy=false,lastPageCheck=0;
+try{saved=JSON.parse(localStorage.getItem('vd-seats')||'[]');if(!Array.isArray(saved))saved=[];const theme=localStorage.getItem('vd-theme');if(theme==='light')document.documentElement.dataset.theme='light';}catch{}
+const colour=p=>'var(--'+(P[p]?.css||'empty')+')';
+const party=p=>P[p]?.name||'Awaiting results';
+const status=d=>({awaiting:'Awaiting results',counting:'Counting',called:'Called by source',declared:'Declared'}[d.status]||'Awaiting results');
+const time=v=>v&&!isNaN(Date.parse(v))?new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Melbourne',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(v))+' AEDT':'—';
+const sum=(obj,codes)=>codes.reduce((s,c)=>s+(obj?.[c]||0),0);
+const exactSum=(obj,codes)=>codes.every(c=>obj?.[c]!=null)?codes.reduce((s,c)=>s+obj[c],0):null;
+const byName=()=>new Map((result?.districts||[]).map(d=>[d.name,d]));
+function districts(){const live=byName();return base.map(d=>({...d,...(live.get(d.name)||{}),status:live.get(d.name)?.status||'awaiting'}));}
+function leadText(d){return d.leader_2026?party(d.leader_2026)+(d.status==='declared'?' declared':d.status==='called'?' called':' leading'):'Awaiting results';}
+function closeMargin(d){const cp=d.two_cp;if(cp?.length===2&&cp.every(c=>c.pct!=null))return Math.abs(cp[0].pct-cp[1].pct);return Infinity;}
+function saveButton(name){return '<button class="save" data-save="'+esc(name)+'" aria-label="'+(saved.includes(name)?'Remove ':'Save ')+esc(name)+'" aria-pressed="'+saved.includes(name)+'">'+(saved.includes(name)?'★':'☆')+'</button>';}
+function card(d){return '<article class="seat-card" style="--c:'+colour(d.leader_2026)+'"><div class="card-top"><p class="eyebrow">'+esc(d.region||'VICTORIAN ELECTORATE')+'</p>'+saveButton(d.name)+'</div><h3><button class="seat-open" data-seat="'+esc(d.name)+'">'+esc(d.name)+'</button></h3><span class="seat-status">'+esc(leadText(d))+'</span><div class="card-bottom"><span>'+pct(d.percent_counted)+' counted</span><span>2022: '+esc(party(d.holder_2022))+'</span></div></article>';}
+function renderSummary(){
+ const r=result,total=r.seats_total||88,called=r.seats_called||0;
+ $('votes-counted').textContent=fmt(r.votes_counted);$('counted').textContent=pct(r.percent_counted);$('called').textContent=called;$('doubt').textContent=total-called;$('chamber-doubt').textContent=total-called;
+ $('source-time').textContent=time(r.last_updated);$('source-description').textContent=r.last_updated_source||'Public structured results; no polling projections.';
+ for(const id of ['credit','source-link']){$(id).textContent=id==='credit'?r.source:'View result source';$(id).href=safeURL(r.source_url);}
+ $('race-bars').innerHTML=groups.map(([name,codes,c])=>'<div class="race-row" style="--c:var(--'+c+')"><span class="race-name"><i class="dot"></i>'+name+'</span><strong class="race-number">'+sum(r.seats,codes)+'</strong><div class="track" role="img" aria-label="'+name+': '+sum(r.seats,codes)+' seats called"><i class="fill" style="width:'+sum(r.seats,codes)/total*100+'%"></i></div></div>').join('');
+ const winner=groups.find(g=>sum(r.seats,g[1])>=45);
+ $('race-note').textContent=winner?winner[0]+' has reached 45 seats in the source’s seat calls. Official declarations remain with the VEC.':'45 seats form a majority. Solid totals are source calls; leads in incomplete counts are listed separately.';
+ let cells=[];for(const [name,codes,c] of groups)for(let i=0;i<sum(r.seats,codes);i++)cells.push('<i style="--c:var(--'+c+')" title="'+name+' · called"></i>');
+ while(cells.length<88)cells.push('<i title="In doubt"></i>');$('chamber').innerHTML=cells.join('');
+ freshness();
+}
+function renderParties(){
+ const imported=result.party_totals?.[view==='summary'?'summary':'all'];
+ if(imported){$('party-rows').innerHTML=imported.map(p=>{const leading=districts().filter(d=>d.status==='counting'&&(p.code==='COAL'?['LIB','NAT','COAL'].includes(d.leader_2026):p.code==='OTH'?!['LAB','LIB','NAT','COAL','GRN','ONP'].includes(d.leader_2026)&&d.leader_2026:p.code===d.leader_2026)).length;return '<tr style="--c:'+colour(p.code)+'"><td><span class="party-name"><i class="dot"></i>'+esc(p.name)+'</span></td><td>'+fmt(p.votes)+'</td><td><div class="party-vote"><span class="mini-track"><i style="width:'+(p.share||0)+'%"></i></span>'+pct(p.share)+'</div></td><td class="seat-total">'+fmt(p.seats)+'</td><td>'+leading+'</td></tr>';}).join('');return;}
+ const rows=view==='summary'?groups:Object.entries(P).filter(([c])=>c!=='COAL').map(([c,p])=>[p.name,[c],p.css]);
+ if(view==='all'&&result.seats?.COAL!=null)rows.splice(1,0,['Coalition (combined)',['COAL'],'coal']);
+ const ds=districts();
+ $('party-rows').innerHTML=rows.map(([name,codes,c])=>{
+ const votes=exactSum(result.primary_vote_totals,codes),share=exactSum(result.primary_vote_pct,codes),leading=ds.filter(d=>d.status==='counting'&&codes.includes(d.leader_2026)).length;
+ const separateUnavailable=view==='all'&&codes.some(c=>['LIB','NAT'].includes(c))&&result.seats?.COAL!=null&&result.seats?.[codes[0]]==null;
+ return '<tr style="--c:var(--'+c+')"><td><span class="party-name"><i class="dot"></i>'+name+'</span></td><td>'+fmt(votes)+'</td><td><div class="party-vote"><span class="mini-track"><i style="width:'+(share||0)+'%"></i></span>'+pct(share)+'</div></td><td class="seat-total">'+(separateUnavailable?'—':sum(result.seats,codes))+'</td><td>'+leading+'</td></tr>';
+ }).join('');
+}
+function renderSeats(){
+ const ds=districts();$('saved-count').textContent=saved.length;
+ const watches=ds.filter(d=>saved.includes(d.name));
+ $('watch-cards').innerHTML=watches.length?watches.map(card).join(''):'<div class="empty"><strong>Keep the seats that matter close.</strong>Tap the star beside any electorate to follow it here. Your selection stays on this device.</div>';
+ $('key-cards').innerHTML=[...ds].sort((a,b)=>closeMargin(a)-closeMargin(b)||(a.margin_2022??99)-(b.margin_2022??99)).slice(0,6).map(card).join('');
+ $('seat-grid').innerHTML=ds.map(d=>{const code=mapView==='previous'?d.holder_2022:d.leader_2026,cl=code?(mapView==='previous'||['called','declared'].includes(d.status)?'coloured':'leading'):'';return '<button class="seat-tile '+cl+'" style="--c:'+colour(code)+'" data-seat="'+esc(d.name)+'" aria-label="'+esc(d.name+' · '+(mapView==='previous'?'2022 holder: '+party(code):leadText(d)))+'" title="'+esc(d.name+' · '+(mapView==='previous'?'2022 holder: '+party(code):leadText(d)))+'">'+esc(d.name)+'</button>';}).join('');
+ $('explorer-description').textContent=mapView==='previous'?'Historical view: party that won each seat in 2022. Select a seat for details.':'Select a seat to see its result. Filled tiles are called; striped tiles are leading.';
+ renderTable();
+}
+function renderTable(){
+ const q=$('search').value.trim().toLowerCase(),st=$('status-filter').value,pt=$('party-filter').value,sort=$('sort').value;
+ const rows=districts().filter(d=>d.name.toLowerCase().includes(q)&&(!st||(st==='saved'?saved.includes(d.name):st===d.status))&&(!pt||(pt==='COAL'?['LIB','NAT','COAL'].includes(d.leader_2026):pt===d.leader_2026)));
+ rows.sort((a,b)=>sort==='count'?(b.percent_counted||0)-(a.percent_counted||0)||a.name.localeCompare(b.name):sort==='close'?closeMargin(a)-closeMargin(b)||a.name.localeCompare(b.name):sort==='margin'?(a.margin_2022??99)-(b.margin_2022??99):a.name.localeCompare(b.name));
+ $('result-count').textContent=rows.length+' of 88 electorates';$('no-results').hidden=rows.length>0;
+ $('district-rows').innerHTML=rows.map(d=>'<tr><td><button class="seat-open" data-seat="'+esc(d.name)+'">'+esc(d.name)+'</button><small>'+esc(d.region)+'</small></td><td><span class="tag" style="--c:'+(d.leader_2026?colour(d.leader_2026):'var(--muted)')+'">'+esc(leadText(d))+'</span></td><td>'+pct(d.percent_counted)+'</td><td><span class="muted">'+esc(party(d.holder_2022))+'</span></td><td>'+saveButton(d.name)+'</td></tr>').join('');
+}
+function safeURL(url){try{const u=new URL(url);return u.protocol==='https:'?u.href:'#about';}catch{return '#about';}}
+function detail(name,open=true){
+ const d=districts().find(x=>x.name===name);if(!d)return;selected=name;
+ const cs=d.candidates||[],cp=d.two_cp||[];
+ const voteRows=(candidates)=>candidates.map(c=>'<div class="candidate" style="--c:'+colour(c.party)+'"><div class="candidate-title"><span>'+esc(c.name||party(c.party))+' <small class="muted">'+esc(party(c.party))+'</small></span><strong>'+pct(c.pct)+'</strong></div><div class="track"><i class="fill" style="width:'+Math.max(0,Math.min(100,Number(c.pct)||0))+'%"></i></div>'+(c.votes!=null?'<small class="muted">'+fmt(c.votes)+' votes</small>':'')+'</div>').join('');
+ $('seat-detail').innerHTML='<div class="dialog-title"><h2 id="seat-title">'+esc(d.name)+'</h2>'+saveButton(d.name)+'</div><span class="tag" style="--c:'+(d.leader_2026?colour(d.leader_2026):'var(--muted)')+'">'+esc(leadText(d))+'</span><p class="body-copy">'+esc(d.region)+' · '+status(d)+'</p><div class="dialog-metrics"><div><span>Counted</span><strong>'+pct(d.percent_counted)+'</strong></div><div><span>Votes counted</span><strong>'+fmt(d.votes_counted)+'</strong></div><div><span>2022 margin</span><strong>'+pct(d.margin_2022)+'</strong></div></div><h3>Two-candidate preferred</h3>'+(cp.length?voteRows(cp):'<p class="body-copy">No verified 2CP figures are available in this snapshot.</p>')+'<h3>First preferences</h3>'+(cs.length?voteRows(cs):'<p class="body-copy">Candidate vote totals are not supplied in this snapshot. Check the result source for its latest detailed count.</p>')+'<p class="caption">2022: '+esc(party(d.holder_2022))+' · '+esc(d.member_2022||'')+'. Historical margin shown above.</p><p class="caption">Electorate source updated: '+time(d.updated||result.last_updated)+'</p><a class="dialog-link" href="'+esc(safeURL(d.source_url||result.source_url))+'" target="_blank" rel="noopener">View latest source results</a>';
+ if(open&&!$('seat-dialog').open){$('seat-dialog').showModal();history.replaceState(null,'','#seat='+encodeURIComponent(name));}
+}
+function freshness(){if(!result)return;
+ const age=Date.now()-Date.parse(result.last_updated),stale=!Number.isFinite(age)||age>20*60*1000,live=result.status==='live';
+ $('source-age').textContent=Number.isFinite(age)?(age<60000?'Updated less than a minute ago':Math.floor(age/60000)+' minutes since source update'):'Source time unavailable';
+ $('live-label').textContent=stale?'SOURCE UPDATE DELAYED':live?'RESULTS UPDATING':'AWAITING PUBLISHED RESULTS';$('signal').classList.toggle('live',live&&!stale&&health?.ok!==false);
+ const unavailable=health?.ok===false;
+ $('notice').classList.toggle('warning',stale||unavailable);
+ $('notice').textContent=unavailable?'The importer could not verify the latest source. Showing the last verified snapshot from '+time(result.last_updated)+'.':stale?'The source snapshot is more than 20 minutes old. Displayed figures are from '+time(result.last_updated)+'. Check the source for newer results.':live?'Counting is under way. Seat calls are the source’s assessments and remain provisional until officially declared.':'The result source has not published counted votes in this snapshot. No polling estimates are included.';
+ $('checked').textContent='Last source check: '+time(health?.last_checked);
+}
+async function load(){if(busy)return;busy=true;$('refresh').disabled=true;
+ try{
+ const paths=['data/results.json','data/health.json',...(base.length?[]:['data/districts.json'])];
+ const rs=await Promise.allSettled(paths.map(async p=>{const r=await fetch(p+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status);return r.json();}));
+ if(rs[0].status!=='fulfilled')throw Error('Snapshot unavailable');
+ const r=rs[0].value;if(!r.seats||!Array.isArray(r.districts)||!Number.isFinite(Date.parse(r.last_updated)))throw Error('Invalid snapshot');
+ if(rs[2]?.status==='fulfilled')base=rs[2].value.districts;
+ if(!base.length)throw Error('Electorate index unavailable');
+ result=r;health=rs[1].status==='fulfilled'?rs[1].value:{ok:false};lastPageCheck=Date.now();
+ $('connection').textContent='Page connected · checked '+new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+ renderSummary();renderParties();renderSeats();
+ if($('seat-dialog').open&&selected)detail(selected,false);
+ const deep=location.hash.startsWith('#seat=')?decodeURIComponent(location.hash.slice(6)):null;if(deep&&!$('seat-dialog').open)detail(deep);
+ }catch(e){$('connection').textContent='Connection unavailable · last successful page check '+(lastPageCheck?new Date(lastPageCheck).toLocaleTimeString('en-AU'):'not yet received');$('notice').classList.add('warning');$('notice').textContent='Unable to load new results. '+(result?'The last successfully loaded snapshot remains on screen.':'Please refresh or open the official result source.');}
+ finally{busy=false;$('refresh').disabled=false;}
+}
+$('refresh').addEventListener('click',load);
+$('theme').addEventListener('click',()=>{const theme=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('vd-theme',theme);}catch{}});
+$('share').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'Victoria Decides 2026',url:location.href});else{await navigator.clipboard.writeText(location.href);$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Share results',2000);}}catch{$('share').textContent='Share cancelled';setTimeout(()=>$('share').textContent='Share results',2000);}});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-save]');if(s){const name=s.dataset.save;saved=saved.includes(name)?saved.filter(n=>n!==name):[...saved,name];try{localStorage.setItem('vd-seats',JSON.stringify(saved));}catch{}renderSeats();if(selected&&$('seat-dialog').open)detail(selected,false);return;}
+ const seat=e.target.closest('[data-seat]');if(seat){detail(seat.dataset.seat);return;}
+ const p=e.target.closest('[data-party-view]');if(p){view=p.dataset.partyView;document.querySelectorAll('[data-party-view]').forEach(b=>{b.classList.toggle('selected',b===p);b.setAttribute('aria-pressed',String(b===p));});renderParties();}
+ const m=e.target.closest('[data-map-view]');if(m){mapView=m.dataset.mapView;document.querySelectorAll('[data-map-view]').forEach(b=>{b.classList.toggle('selected',b===m);b.setAttribute('aria-pressed',String(b===m));});renderSeats();}
+});
+for(const id of ['search','status-filter','party-filter','sort'])$(id).addEventListener('input',()=>{if(result)renderTable();});
+$('clear').addEventListener('click',()=>{for(const id of ['search','status-filter','party-filter'])$(id).value='';$('sort').value='name';renderTable();});
+$('close-dialog').addEventListener('click',()=>$('seat-dialog').close());
+$('seat-dialog').addEventListener('click',e=>{if(e.target===$('seat-dialog')){const b=$('seat-dialog').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('seat-dialog').close();}});
+$('seat-dialog').addEventListener('close',()=>{selected=null;if(location.hash.startsWith('#seat='))history.replaceState(null,'','#electorates');});
+function nav(){const hash=location.hash||'#results';document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.hash===hash);if(a.hash===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+window.addEventListener('hashchange',()=>{nav();if(location.hash.startsWith('#seat='))detail(decodeURIComponent(location.hash.slice(6)));});nav();
+$('regions').innerHTML=['Eastern Victoria','North-Eastern Metropolitan','Northern Metropolitan','Northern Victoria','South-Eastern Metropolitan','Southern Metropolitan','Western Metropolitan','Western Victoria'].map(n=>'<div class="region">'+n+'<small>5 seats · Awaiting results</small></div>').join('');
+load();setInterval(()=>{if(!document.hidden)load();},30000);setInterval(freshness,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 })();
