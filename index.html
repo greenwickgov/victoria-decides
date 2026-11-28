@@ -8,12 +8,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body id="top">
 <header class="topbar">
   <div class="wrap topbar-inner">
     <div class="logo-card"><img src="assets/logo.png" alt="VICTORIA DECIDES — a map of Victoria with a tick" class="logo"></div>
     <div class="title-block">
-      <h1>VICTORIA DECIDES</h1>
+      <p class="wordmark">VICTORIA DECIDES</p>
       <p class="subtitle">2026 Victorian State Election &middot; Saturday 28 November 2026 &middot; Legislative Assembly &mdash; 88 seats, 45 for a majority</p>
     </div>
     <div class="live-block">
@@ -25,43 +25,124 @@
   </div>
 </header>
 
-<main class="wrap">
+<nav class="elec-nav" aria-label="Election sections">
+  <div class="wrap nav-inner" id="elec-nav">
+    <a href="#results" class="nav-link active" data-nav>Results</a>
+    <a href="#party-totals" class="nav-link" data-nav>Party Totals</a>
+    <a href="#key-seats" class="nav-link" data-nav>Key Seats</a>
+    <a href="#electorates" class="nav-link" data-nav>Electorates</a>
+    <a href="#council" class="nav-link" data-nav>Legislative Council</a>
+    <a href="#how-the-count-works" class="nav-link" data-nav>How the count works</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <p class="breadcrumb">Victoria Election <span aria-hidden="true">|</span> Live Results</p>
+  <h1>Victorian Election 2026 Live Results</h1>
+  <p class="byline">Updated <strong id="updated-inline">—</strong> &middot; <span id="countdown-label">Counting starts in</span> <strong id="countdown">—</strong> &middot; <span id="count-status">Awaiting the count</span> &middot; Auto-refreshes every 30 seconds</p>
+
+  <div class="share-strip">
+    <span class="share-url" id="share-url">—</span>
+    <button id="copy-link-btn" type="button" class="pill-btn">Copy link</button>
+    <button id="share-btn" type="button" class="pill-btn dark">Share Results</button>
+  </div>
+
   <section class="banner" id="status-banner" role="status">
     <strong id="banner-title">PRE-COUNT — POLLING PROJECTION ONLY</strong>
     <span id="banner-text">Polls close 6pm AEDT (5pm Brisbane) on Saturday 28 November. No votes have been counted yet. The figures below are polls and a projection — they are not results.</span>
   </section>
 
-  <section class="countdown card">
-    <div class="count-item"><span class="count-label" id="countdown-label">Counting starts in</span><span class="count-value" id="countdown">—</span></div>
-    <div class="count-item"><span class="count-label">Polls close</span><span class="count-value small">6:00pm AEDT · 5:00pm Brisbane</span></div>
-    <div class="count-item"><span class="count-label">Counting starts</span><span class="count-value small">6:00pm AEDT · 5:00pm Brisbane</span></div>
-    <div class="count-item"><span class="count-label">Status</span><span class="count-value small" id="count-status">Awaiting the count</span></div>
-  </section>
+  <div class="layout">
+    <main class="main-col">
 
-  <section class="card race" aria-labelledby="race-heading">
-    <div class="race-head">
-      <h2 id="race-heading">Race to 45</h2>
-      <p class="race-sub"><span id="seats-counted">0</span> of 88 seats counted &middot; <span id="votes-counted">0</span> votes counted &middot; <span id="pct-counted">0%</span> counted</p>
-    </div>
-    <div class="seat-bar" id="seat-bar" role="img" aria-label="Seat bar: no seats counted yet"></div>
-    <div class="majority-marker"><span>45 — majority</span></div>
-    <div class="party-totals" id="party-totals"></div>
-    <p class="projection-note" id="projection-note"></p>
-  </section>
+      <section class="dashboard" id="results" aria-labelledby="race-heading">
+        <div class="dash-status">
+          <span><strong id="pct-counted-big">0%</strong> counted, updated <span id="dash-updated">—</span></span>
+          <span><strong id="seats-in-doubt">88</strong> Seats in doubt</span>
+        </div>
+        <h2 id="race-heading" class="visually-hidden">Legislative Assembly — seats won</h2>
+        <div class="dash-head" aria-hidden="true"><span></span><span></span><span class="win-label"><span>45 to win</span></span></div>
+        <div class="dash-bars" id="dash-bars"></div>
+        <div class="dash-actions">
+          <button id="share-results-btn" type="button" class="pill-btn">Share Results &rarr;</button>
+          <a href="#party-totals" class="pill-btn dark">View all party totals &rarr;</a>
+        </div>
+        <p class="projection-note" id="projection-note"></p>
+      </section>
 
-  <section class="grid-two">
-    <div class="card">
-      <h2>Statewide primary vote</h2>
-      <p class="muted" id="primary-note">First preferences, Legislative Assembly. Awaiting the count.</p>
-      <div id="primary-bars" class="vote-bars"></div>
-    </div>
-    <div class="card">
-      <h2>Two-party-preferred</h2>
-      <p class="muted" id="tpp-note">Labor vs Liberal–National Coalition. Awaiting the count.</p>
-      <div class="tpp-bar" id="tpp-bar"><div class="tpp-lab" id="tpp-lab" style="width:50%"><span id="tpp-lab-label">LAB —</span></div><div class="tpp-coal" id="tpp-coal" style="width:50%"><span id="tpp-coal-label">COAL —</span></div></div>
-      <p class="muted">2022: Labor 55.0% – Coalition 45.0%</p>
-      <h3 class="subhead">Leaders head-to-head</h3>
-      <div class="leaders">
+      <section class="panel" id="party-totals" aria-labelledby="party-totals-heading">
+        <h2 id="party-totals-heading">Party Totals</h2>
+        <div class="tabs" role="tablist" aria-label="Party totals view">
+          <button id="tab-summary" type="button" class="tab active" role="tab" aria-selected="true">&#10003; Summary</button>
+          <button id="tab-all" type="button" class="tab" role="tab" aria-selected="false">All parties</button>
+        </div>
+        <div class="table-wrap"><table class="totals-table">
+          <thead><tr><th>Party</th><th>Vote</th><th>Vote count</th><th>Vote %</th><th>Swing</th><th>Seats Won</th><th>Changed</th></tr></thead>
+          <tbody id="party-table-body"></tbody>
+        </table></div>
+        <p class="muted footnote">Current vote totals, percentage votes and change since the last election.</p>
+        <h3 class="subhead">Two-party-preferred</h3>
+        <p class="muted" id="tpp-note">Labor vs Liberal–National Coalition. Awaiting the count.</p>
+        <div class="tpp-bar" id="tpp-bar"><div class="tpp-lab" id="tpp-lab" style="width:50%"><span id="tpp-lab-label">LAB —</span></div><div class="tpp-coal" id="tpp-coal" style="width:50%"><span id="tpp-coal-label">COAL —</span></div></div>
+        <p class="muted">2022: Labor 55.0% – Coalition 45.0%</p>
+      </section>
+
+      <section class="panel" id="key-seats" aria-labelledby="key-heading">
+        <h2 id="key-heading">Key Seats</h2>
+        <p class="muted">The closest seats from 2022. Margins are two-candidate-preferred, from the VEC's official 2022 results.</p>
+        <div class="jump-row" aria-label="Jump to party">
+          <span class="jump-label">Jump to party:</span>
+          <a href="#key-labor" class="pill-btn small">Labor</a>
+          <a href="#key-coalition" class="pill-btn small">Coalition</a>
+        </div>
+        <div id="key-seats-list"></div>
+      </section>
+
+      <section class="panel" id="electorates" aria-labelledby="electorates-heading">
+        <h2 id="electorates-heading">Electorates</h2>
+        <div class="controls">
+          <label>Search <input id="search" type="search" placeholder="Search a district…" autocomplete="off"></label>
+          <label>Party <select id="filter-party"><option value="">All parties</option></select></label>
+          <label>Region <select id="filter-region"><option value="">All regions</option></select></label>
+          <label>Status <select id="filter-status"><option value="">All</option><option value="awaiting">Awaiting count</option><option value="counting">Counting</option><option value="called">Called / declared</option></select></label>
+          <label>Sort by <select id="sort-by"><option value="margin">Margin (closest first)</option><option value="name">Name A–Z</option><option value="counted">% counted</option></select></label>
+        </div>
+        <p class="muted" id="district-count"></p>
+        <div class="jump-row" aria-label="Jump to letter">
+          <span class="jump-label">Jump to letter:</span>
+          <span id="letter-nav" class="letter-nav"></span>
+        </div>
+        <div id="electorate-groups"></div>
+      </section>
+
+      <section class="panel" id="council" aria-labelledby="council-heading">
+        <h2 id="council-heading">Legislative Council — 40 seats</h2>
+        <p><strong>8 regions &times; 5 seats.</strong> 21 seats for a majority.</p>
+        <ul class="council-list" id="council-regions"></ul>
+        <p class="muted">The upper house is elected by single transferable vote. Its count takes weeks and is <strong>not callable on election night</strong> — do not expect a Council result on Saturday.</p>
+      </section>
+
+      <section class="panel" id="how-the-count-works" aria-labelledby="how-heading">
+        <h2 id="how-heading">How the count works</h2>
+        <ol class="explainer">
+          <li><strong>6pm AEDT Saturday:</strong> polls close. The VEC starts publishing first-preference counts from voting centres that evening.</li>
+          <li><strong>Two-candidate-preferred (2CP)</strong> is the count between the final two candidates in each district. It is an early indication only — it is not the declaration.</li>
+          <li><strong>Postal and declaration votes</strong> are counted over the following weeks. Close seats can take a week or more.</li>
+          <li><strong>Preference distribution</strong> in each district takes weeks. The writs are due back by <strong>19 December 2026</strong>.</li>
+          <li>Every result here is <strong>unofficial until declared by the VEC</strong>.</li>
+        </ol>
+      </section>
+
+      <section class="panel" id="polls" aria-labelledby="polls-heading">
+        <h2 id="polls-heading">Pre-count polling — clearly labelled, not results</h2>
+        <div id="polls-body" class="muted"></div>
+      </section>
+
+    </main>
+
+    <aside class="side-col" aria-label="Leaders and quick links">
+      <div class="side-card">
+        <h2>Leaders head-to-head</h2>
         <article class="leader lib">
           <strong>Jess Wilson</strong>
           <span>Liberal leader · MP for Kew</span>
@@ -75,62 +156,39 @@
           <span class="muted">Premier since 28 July 2026. Labor won 56 seats in 2022.</span>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="key-heading">
-    <h2 id="key-heading">Key seats to watch</h2>
-    <p class="muted">The closest seats from 2022. Margins are two-candidate-preferred, from the VEC's official 2022 results.</p>
-    <div class="key-seats" id="key-seats"></div>
-  </section>
-
-  <section class="card" aria-labelledby="districts-heading">
-    <h2 id="districts-heading">All 88 districts</h2>
-    <div class="controls">
-      <label>Search <input id="search" type="search" placeholder="Search a district…" autocomplete="off"></label>
-      <label>Party <select id="filter-party"><option value="">All parties</option></select></label>
-      <label>Region <select id="filter-region"><option value="">All regions</option></select></label>
-      <label>Status <select id="filter-status"><option value="">All</option><option value="awaiting">Awaiting count</option><option value="counting">Counting</option><option value="called">Called / declared</option></select></label>
-      <label>Sort by <select id="sort-by"><option value="margin">Margin (closest first)</option><option value="name">Name A–Z</option><option value="counted">% counted</option></select></label>
-    </div>
-    <p class="muted" id="district-count"></p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>District</th><th>Region</th><th>2022 holder</th><th>2022 margin</th><th>2026 leader</th><th>% counted</th><th>Status</th></tr></thead>
-      <tbody id="district-rows"></tbody>
-    </table></div>
-  </section>
-
-  <section class="grid-two">
-    <div class="card">
-      <h2>Legislative Council — 40 seats</h2>
-      <p><strong>8 regions &times; 5 seats.</strong> 21 seats for a majority.</p>
-      <ul class="council-list" id="council-regions"></ul>
-      <p class="muted">The upper house is elected by single transferable vote. Its count takes weeks and is <strong>not callable on election night</strong> — do not expect a Council result on Saturday.</p>
-    </div>
-    <div class="card">
-      <h2>How the count works</h2>
-      <ol class="explainer">
-        <li><strong>6pm AEDT Saturday:</strong> polls close. The VEC starts publishing first-preference counts from voting centres that evening.</li>
-        <li><strong>Two-candidate-preferred (2CP)</strong> is the count between the final two candidates in each district. It is an early indication only — it is not the declaration.</li>
-        <li><strong>Postal and declaration votes</strong> are counted over the following weeks. Close seats can take a week or more.</li>
-        <li><strong>Preference distribution</strong> in each district takes weeks. The writs are due back by <strong>19 December 2026</strong>.</li>
-        <li>Every result here is <strong>unofficial until declared by the VEC</strong>.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="polls-heading">
-    <h2 id="polls-heading">Pre-count polling — clearly labelled, not results</h2>
-    <div id="polls-body" class="muted"></div>
-  </section>
-</main>
+      <div class="side-links" aria-label="Jump to section">
+        <a href="#party-totals" class="side-link">Party Totals <span aria-hidden="true">&rarr;</span></a>
+        <a href="#key-seats" class="side-link">Key Seats <span aria-hidden="true">&rarr;</span></a>
+        <a href="#electorates" class="side-link">Electorates <span aria-hidden="true">&rarr;</span></a>
+        <a href="#council" class="side-link">Legislative Council <span aria-hidden="true">&rarr;</span></a>
+        <a href="#how-the-count-works" class="side-link">How the count works <span aria-hidden="true">&rarr;</span></a>
+        <a href="#electorates" class="side-link">2022 Pendulum <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </aside>
+  </div>
+</div>
 
 <footer>
-  <div class="wrap">
-    <p><strong>Sources:</strong> <a href="https://www.vec.vic.gov.au/">Victorian Electoral Commission (VEC)</a> &middot; <a href="https://www.vec.vic.gov.au/about-us/media/2026-results-data-feed">VEC 2026 results data feed</a> &middot; <a href="https://thecountau.com/vic/seats/">The Count AU — 2022 district results</a> &middot; YouGov MRP (News Corp) &middot; Resolve Strategic (The Age).</p>
-    <p>Unofficial until declared by the VEC. The VEC's machine-readable XML results feed requires a signed terms-of-use agreement and approved access — it is not public. This site never invents results.</p>
-    <p>Data as at <span id="footer-updated">—</span> &middot; VICTORIA DECIDES &middot; MIT licence</p>
-    <p id="conn-status" class="conn-ok">Connected — showing the latest data.</p>
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">VICTORIA DECIDES</p>
+      <p>Live results for the 2026 Victorian state election. Unofficial until declared by the VEC. This site never invents results.</p>
+      <p id="conn-status" class="conn-ok">Connected — showing the latest data.</p>
+    </div>
+    <div>
+      <p class="footer-title">Sources</p>
+      <p><a href="https://www.vec.vic.gov.au/">Victorian Electoral Commission (VEC)</a></p>
+      <p><a href="https://www.vec.vic.gov.au/about-us/media/2026-results-data-feed">VEC 2026 results data feed</a></p>
+      <p><a href="https://www.poliwave.com/about/api">Poliwave Results API</a></p>
+      <p><a href="https://thecountau.com/vic/seats/">The Count AU — 2022 district results</a></p>
+    </div>
+    <div>
+      <p class="footer-title">Data</p>
+      <p>Data as at <span id="footer-updated">—</span></p>
+      <p>Polling: YouGov MRP (News Corp) &middot; Resolve Strategic (The Age).</p>
+      <p><a href="#top" id="back-to-top">Back to top &uarr;</a></p>
+      <p>VICTORIA DECIDES &middot; MIT licence</p>
+    </div>
   </div>
 </footer>
 
