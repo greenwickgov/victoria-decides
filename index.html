@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VICTORIA DECIDES — 2026 Victorian State Election Live Results</title>
+<meta name="description" content="Live results for the 2026 Victorian state election: the race to 45 seats, primary votes, two-party-preferred, Kew and every one of the 88 districts. Unofficial until declared by the VEC.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="logo-card"><img src="assets/logo.png" alt="VICTORIA DECIDES — a map of Victoria with a tick" class="logo"></div>
+    <div class="title-block">
+      <h1>VICTORIA DECIDES</h1>
+      <p class="subtitle">2026 Victorian State Election &middot; Saturday 28 November 2026 &middot; Legislative Assembly &mdash; 88 seats, 45 for a majority</p>
+    </div>
+    <div class="live-block">
+      <span class="live-badge"><span class="pulse-dot" aria-hidden="true"></span><span id="live-label">PRE-COUNT</span></span>
+      <span class="updated">Last updated: <strong id="last-updated">—</strong></span>
+      <span class="updated">Next auto-refresh in <strong id="refresh-in">30s</strong></span>
+      <button id="refresh-btn" type="button">↻ Refresh now</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="banner" id="status-banner" role="status">
+    <strong id="banner-title">PRE-COUNT — POLLING PROJECTION ONLY</strong>
+    <span id="banner-text">Polls close 6pm AEDT (5pm Brisbane) on Saturday 28 November. No votes have been counted yet. The figures below are polls and a projection — they are not results.</span>
+  </section>
+
+  <section class="countdown card">
+    <div class="count-item"><span class="count-label" id="countdown-label">Counting starts in</span><span class="count-value" id="countdown">—</span></div>
+    <div class="count-item"><span class="count-label">Polls close</span><span class="count-value small">6:00pm AEDT · 5:00pm Brisbane</span></div>
+    <div class="count-item"><span class="count-label">Counting starts</span><span class="count-value small">6:00pm AEDT · 5:00pm Brisbane</span></div>
+    <div class="count-item"><span class="count-label">Status</span><span class="count-value small" id="count-status">Awaiting the count</span></div>
+  </section>
+
+  <section class="card race" aria-labelledby="race-heading">
+    <div class="race-head">
+      <h2 id="race-heading">Race to 45</h2>
+      <p class="race-sub"><span id="seats-counted">0</span> of 88 seats counted &middot; <span id="votes-counted">0</span> votes counted &middot; <span id="pct-counted">0%</span> counted</p>
+    </div>
+    <div class="seat-bar" id="seat-bar" role="img" aria-label="Seat bar: no seats counted yet"></div>
+    <div class="majority-marker"><span>45 — majority</span></div>
+    <div class="party-totals" id="party-totals"></div>
+    <p class="projection-note" id="projection-note"></p>
+  </section>
+
+  <section class="grid-two">
+    <div class="card">
+      <h2>Statewide primary vote</h2>
+      <p class="muted" id="primary-note">First preferences, Legislative Assembly. Awaiting the count.</p>
+      <div id="primary-bars" class="vote-bars"></div>
+    </div>
+    <div class="card">
+      <h2>Two-party-preferred</h2>
+      <p class="muted" id="tpp-note">Labor vs Liberal–National Coalition. Awaiting the count.</p>
+      <div class="tpp-bar" id="tpp-bar"><div class="tpp-lab" id="tpp-lab" style="width:50%"><span id="tpp-lab-label">LAB —</span></div><div class="tpp-coal" id="tpp-coal" style="width:50%"><span id="tpp-coal-label">COAL —</span></div></div>
+      <p class="muted">2022: Labor 55.0% – Coalition 45.0%</p>
+      <h3 class="subhead">Leaders head-to-head</h3>
+      <div class="leaders">
+        <article class="leader lib">
+          <strong>Jess Wilson</strong>
+          <span>Liberal leader · MP for Kew</span>
+          <span class="leader-stat" id="kew-status">Kew (LIB 4.0% in 2022): awaiting count</span>
+          <span class="muted">2026 challenger: independent Sophie Torney. YouGov MRP projected Wilson 67–33 in Kew.</span>
+        </article>
+        <article class="leader lab">
+          <strong>Ben Carroll</strong>
+          <span>Labor Premier · MP for Niddrie</span>
+          <span class="leader-stat">Niddrie (LAB 6.7% in 2022): awaiting count</span>
+          <span class="muted">Premier since 28 July 2026. Labor won 56 seats in 2022.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="key-heading">
+    <h2 id="key-heading">Key seats to watch</h2>
+    <p class="muted">The closest seats from 2022. Margins are two-candidate-preferred, from the VEC's official 2022 results.</p>
+    <div class="key-seats" id="key-seats"></div>
+  </section>
+
+  <section class="card" aria-labelledby="districts-heading">
+    <h2 id="districts-heading">All 88 districts</h2>
+    <div class="controls">
+      <label>Search <input id="search" type="search" placeholder="Search a district…" autocomplete="off"></label>
+      <label>Party <select id="filter-party"><option value="">All parties</option></select></label>
+      <label>Region <select id="filter-region"><option value="">All regions</option></select></label>
+      <label>Status <select id="filter-status"><option value="">All</option><option value="awaiting">Awaiting count</option><option value="counting">Counting</option><option value="called">Called / declared</option></select></label>
+      <label>Sort by <select id="sort-by"><option value="margin">Margin (closest first)</option><option value="name">Name A–Z</option><option value="counted">% counted</option></select></label>
+    </div>
+    <p class="muted" id="district-count"></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>District</th><th>Region</th><th>2022 holder</th><th>2022 margin</th><th>2026 leader</th><th>% counted</th><th>Status</th></tr></thead>
+      <tbody id="district-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="grid-two">
+    <div class="card">
+      <h2>Legislative Council — 40 seats</h2>
+      <p><strong>8 regions &times; 5 seats.</strong> 21 seats for a majority.</p>
+      <ul class="council-list" id="council-regions"></ul>
+      <p class="muted">The upper house is elected by single transferable vote. Its count takes weeks and is <strong>not callable on election night</strong> — do not expect a Council result on Saturday.</p>
+    </div>
+    <div class="card">
+      <h2>How the count works</h2>
+      <ol class="explainer">
+        <li><strong>6pm AEDT Saturday:</strong> polls close. The VEC starts publishing first-preference counts from voting centres that evening.</li>
+        <li><strong>Two-candidate-preferred (2CP)</strong> is the count between the final two candidates in each district. It is an early indication only — it is not the declaration.</li>
+        <li><strong>Postal and declaration votes</strong> are counted over the following weeks. Close seats can take a week or more.</li>
+        <li><strong>Preference distribution</strong> in each district takes weeks. The writs are due back by <strong>19 December 2026</strong>.</li>
+        <li>Every result here is <strong>unofficial until declared by the VEC</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="polls-heading">
+    <h2 id="polls-heading">Pre-count polling — clearly labelled, not results</h2>
+    <div id="polls-body" class="muted"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Sources:</strong> <a href="https://www.vec.vic.gov.au/">Victorian Electoral Commission (VEC)</a> &middot; <a href="https://www.vec.vic.gov.au/about-us/media/2026-results-data-feed">VEC 2026 results data feed</a> &middot; <a href="https://thecountau.com/vic/seats/">The Count AU — 2022 district results</a> &middot; YouGov MRP (News Corp) &middot; Resolve Strategic (The Age).</p>
+    <p>Unofficial until declared by the VEC. The VEC's machine-readable XML results feed requires a signed terms-of-use agreement and approved access — it is not public. This site never invents results.</p>
+    <p>Data as at <span id="footer-updated">—</span> &middot; VICTORIA DECIDES &middot; MIT licence</p>
+    <p id="conn-status" class="conn-ok">Connected — showing the latest data.</p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
