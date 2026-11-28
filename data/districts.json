@@ -1,0 +1,799 @@
+{
+  "election": "2026 Victorian state election",
+  "source": "Victorian Electoral Commission official 2022 results via The Count AU (thecountau.com/vic/seats) and VEC state districts list; regions from Wikipedia/Electoral districts of Victoria",
+  "note": "holder_2022 and margin_2022 are the 2022 two-candidate-preferred result. member_2022 is the candidate who won in 2022; some members have since resigned or changed party \u2014 the 2022 result is what is shown. No 2026 results are included here.",
+  "districts": [
+    {
+      "id": 1,
+      "name": "Albert Park",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 11.15,
+      "opponent_2022": "LIB",
+      "member_2022": "Nina Taylor"
+    },
+    {
+      "id": 2,
+      "name": "Ashwood",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 6.15,
+      "opponent_2022": "LIB",
+      "member_2022": "Matt Fregon"
+    },
+    {
+      "id": 3,
+      "name": "Bass",
+      "region": "Eastern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 0.24,
+      "opponent_2022": "LIB",
+      "member_2022": "Jordan Crugnale"
+    },
+    {
+      "id": 4,
+      "name": "Bayswater",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 4.23,
+      "opponent_2022": "LIB",
+      "member_2022": "Jackson Taylor"
+    },
+    {
+      "id": 5,
+      "name": "Bellarine",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 8.46,
+      "opponent_2022": "LIB",
+      "member_2022": "Alison Marchant"
+    },
+    {
+      "id": 6,
+      "name": "Benambra",
+      "region": "Northern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 0.94,
+      "opponent_2022": "IND",
+      "member_2022": "Bill Tilley"
+    },
+    {
+      "id": 7,
+      "name": "Bendigo East",
+      "region": "Northern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 10.91,
+      "opponent_2022": "LIB",
+      "member_2022": "Jacinta Allan"
+    },
+    {
+      "id": 8,
+      "name": "Bendigo West",
+      "region": "Northern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 14.35,
+      "opponent_2022": "LIB",
+      "member_2022": "Maree Edwards"
+    },
+    {
+      "id": 9,
+      "name": "Bentleigh",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.04,
+      "opponent_2022": "LIB",
+      "member_2022": "Nick Staikos"
+    },
+    {
+      "id": 10,
+      "name": "Berwick",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 4.71,
+      "opponent_2022": "LAB",
+      "member_2022": "Brad Battin"
+    },
+    {
+      "id": 11,
+      "name": "Box Hill",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 7.23,
+      "opponent_2022": "LIB",
+      "member_2022": "Paul Hamer"
+    },
+    {
+      "id": 12,
+      "name": "Brighton",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 4.21,
+      "opponent_2022": "LAB",
+      "member_2022": "James Newbury"
+    },
+    {
+      "id": 13,
+      "name": "Broadmeadows",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 15.45,
+      "opponent_2022": "LIB",
+      "member_2022": "Kathleen Matthews-Ward"
+    },
+    {
+      "id": 14,
+      "name": "Brunswick",
+      "region": "Northern Metropolitan",
+      "holder_2022": "GRN",
+      "margin_2022": 13.46,
+      "opponent_2022": "LAB",
+      "member_2022": "Tim Read"
+    },
+    {
+      "id": 15,
+      "name": "Bulleen",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 5.94,
+      "opponent_2022": "LAB",
+      "member_2022": "Matthew Guy"
+    },
+    {
+      "id": 16,
+      "name": "Bundoora",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 12.74,
+      "opponent_2022": "LIB",
+      "member_2022": "Colin Brooks"
+    },
+    {
+      "id": 17,
+      "name": "Carrum",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 9.94,
+      "opponent_2022": "LIB",
+      "member_2022": "Sonya Kilkenny"
+    },
+    {
+      "id": 18,
+      "name": "Caulfield",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 2.07,
+      "opponent_2022": "LAB",
+      "member_2022": "David Southwick"
+    },
+    {
+      "id": 19,
+      "name": "Clarinda",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 10.37,
+      "opponent_2022": "LIB",
+      "member_2022": "Meng Heang Tak"
+    },
+    {
+      "id": 20,
+      "name": "Cranbourne",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 9.0,
+      "opponent_2022": "LIB",
+      "member_2022": "Pauline Richards"
+    },
+    {
+      "id": 21,
+      "name": "Croydon",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 1.37,
+      "opponent_2022": "LAB",
+      "member_2022": "David Hodgett"
+    },
+    {
+      "id": 22,
+      "name": "Dandenong",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 19.11,
+      "opponent_2022": "LIB",
+      "member_2022": "Gabrielle Williams"
+    },
+    {
+      "id": 23,
+      "name": "Eildon",
+      "region": "Northern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 7.08,
+      "opponent_2022": "LAB",
+      "member_2022": "Cindy McLeish"
+    },
+    {
+      "id": 24,
+      "name": "Eltham",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 9.0,
+      "opponent_2022": "LIB",
+      "member_2022": "Vicki Ward"
+    },
+    {
+      "id": 25,
+      "name": "Essendon",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 12.45,
+      "opponent_2022": "LIB",
+      "member_2022": "Danny Pearson"
+    },
+    {
+      "id": 26,
+      "name": "Eureka",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 7.17,
+      "opponent_2022": "LIB",
+      "member_2022": "Michaela Settle"
+    },
+    {
+      "id": 27,
+      "name": "Euroa",
+      "region": "Northern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 9.93,
+      "opponent_2022": "LAB",
+      "member_2022": "Annabelle Cleeland"
+    },
+    {
+      "id": 28,
+      "name": "Evelyn",
+      "region": "Eastern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 5.21,
+      "opponent_2022": "LAB",
+      "member_2022": "Bridget Vallence"
+    },
+    {
+      "id": 29,
+      "name": "Footscray",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 4.24,
+      "opponent_2022": "GRN",
+      "member_2022": "Katie Hall"
+    },
+    {
+      "id": 30,
+      "name": "Frankston",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.66,
+      "opponent_2022": "LIB",
+      "member_2022": "Paul Edbrooke"
+    },
+    {
+      "id": 31,
+      "name": "Geelong",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 14.71,
+      "opponent_2022": "LIB",
+      "member_2022": "Christine Couzens"
+    },
+    {
+      "id": 32,
+      "name": "Gippsland East",
+      "region": "Eastern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 23.92,
+      "opponent_2022": "LAB",
+      "member_2022": "Tim Bull"
+    },
+    {
+      "id": 33,
+      "name": "Gippsland South",
+      "region": "Eastern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 15.25,
+      "opponent_2022": "LAB",
+      "member_2022": "Danny O'Brien"
+    },
+    {
+      "id": 34,
+      "name": "Glen Waverley",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 3.3,
+      "opponent_2022": "LIB",
+      "member_2022": "John Mullahy"
+    },
+    {
+      "id": 35,
+      "name": "Greenvale",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 6.92,
+      "opponent_2022": "LIB",
+      "member_2022": "Iwan Walters"
+    },
+    {
+      "id": 36,
+      "name": "Hastings",
+      "region": "Eastern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 1.35,
+      "opponent_2022": "LIB",
+      "member_2022": "Paul Mercurio"
+    },
+    {
+      "id": 37,
+      "name": "Hawthorn",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 1.74,
+      "opponent_2022": "LAB",
+      "member_2022": "John Pesutto"
+    },
+    {
+      "id": 38,
+      "name": "Ivanhoe",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 12.75,
+      "opponent_2022": "LIB",
+      "member_2022": "Anthony Carbines"
+    },
+    {
+      "id": 39,
+      "name": "Kalkallo",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 16.43,
+      "opponent_2022": "LIB",
+      "member_2022": "Ros Spence"
+    },
+    {
+      "id": 40,
+      "name": "Kew",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 3.98,
+      "opponent_2022": "LAB",
+      "member_2022": "Jess Wilson"
+    },
+    {
+      "id": 41,
+      "name": "Kororoit",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 14.25,
+      "opponent_2022": "LIB",
+      "member_2022": "Luba Grigorovitch"
+    },
+    {
+      "id": 42,
+      "name": "Lara",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 16.15,
+      "opponent_2022": "LIB",
+      "member_2022": "Ella George"
+    },
+    {
+      "id": 43,
+      "name": "Laverton",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 18.01,
+      "opponent_2022": "LIB",
+      "member_2022": "Sarah Connolly"
+    },
+    {
+      "id": 44,
+      "name": "Lowan",
+      "region": "Western Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 21.61,
+      "opponent_2022": "LAB",
+      "member_2022": "Emma Kealy"
+    },
+    {
+      "id": 45,
+      "name": "Macedon",
+      "region": "Northern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 9.54,
+      "opponent_2022": "LIB",
+      "member_2022": "Mary-Anne Thomas"
+    },
+    {
+      "id": 46,
+      "name": "Malvern",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 8.28,
+      "opponent_2022": "LAB",
+      "member_2022": "Michael O'Brien"
+    },
+    {
+      "id": 47,
+      "name": "Melbourne",
+      "region": "Northern Metropolitan",
+      "holder_2022": "GRN",
+      "margin_2022": 10.19,
+      "opponent_2022": "LAB",
+      "member_2022": "Ellen Sandell"
+    },
+    {
+      "id": 48,
+      "name": "Melton",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 4.59,
+      "opponent_2022": "LIB",
+      "member_2022": "Steve McGhie"
+    },
+    {
+      "id": 49,
+      "name": "Mildura",
+      "region": "Northern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 1.18,
+      "opponent_2022": "IND",
+      "member_2022": "Jade Benham"
+    },
+    {
+      "id": 50,
+      "name": "Mill Park",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 11.43,
+      "opponent_2022": "LIB",
+      "member_2022": "Lily D'Ambrosio"
+    },
+    {
+      "id": 51,
+      "name": "Monbulk",
+      "region": "Eastern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 7.55,
+      "opponent_2022": "LIB",
+      "member_2022": "Daniela De Martino"
+    },
+    {
+      "id": 52,
+      "name": "Mordialloc",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.19,
+      "opponent_2022": "LIB",
+      "member_2022": "Tim Richardson"
+    },
+    {
+      "id": 53,
+      "name": "Mornington",
+      "region": "Eastern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 0.7,
+      "opponent_2022": "IND",
+      "member_2022": "Chris Crewther"
+    },
+    {
+      "id": 54,
+      "name": "Morwell",
+      "region": "Eastern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 4.42,
+      "opponent_2022": "LAB",
+      "member_2022": "Martin Cameron"
+    },
+    {
+      "id": 55,
+      "name": "Mulgrave",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 10.2,
+      "opponent_2022": "LIB",
+      "member_2022": "Daniel Andrews"
+    },
+    {
+      "id": 56,
+      "name": "Murray Plains",
+      "region": "Northern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 22.89,
+      "opponent_2022": "LAB",
+      "member_2022": "Peter Walsh"
+    },
+    {
+      "id": 57,
+      "name": "Narracan",
+      "region": "Eastern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 12.9,
+      "opponent_2022": "LAB",
+      "member_2022": "Wayne Farnham"
+    },
+    {
+      "id": 58,
+      "name": "Narre Warren North",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 9.16,
+      "opponent_2022": "LIB",
+      "member_2022": "Belinda Wilson"
+    },
+    {
+      "id": 59,
+      "name": "Narre Warren South",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.5,
+      "opponent_2022": "LIB",
+      "member_2022": "Gary Maas"
+    },
+    {
+      "id": 60,
+      "name": "Nepean",
+      "region": "Eastern Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 6.68,
+      "opponent_2022": "LAB",
+      "member_2022": "Sam Groth"
+    },
+    {
+      "id": 61,
+      "name": "Niddrie",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 6.69,
+      "opponent_2022": "LIB",
+      "member_2022": "Ben Carroll"
+    },
+    {
+      "id": 62,
+      "name": "Northcote",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 0.22,
+      "opponent_2022": "GRN",
+      "member_2022": "Kat Theophanous"
+    },
+    {
+      "id": 63,
+      "name": "Oakleigh",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 13.48,
+      "opponent_2022": "LIB",
+      "member_2022": "Steve Dimopoulos"
+    },
+    {
+      "id": 64,
+      "name": "Ovens Valley",
+      "region": "Northern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 17.97,
+      "opponent_2022": "LAB",
+      "member_2022": "Tim McCurdy"
+    },
+    {
+      "id": 65,
+      "name": "Pakenham",
+      "region": "Eastern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 0.39,
+      "opponent_2022": "LIB",
+      "member_2022": "Emma Vulin"
+    },
+    {
+      "id": 66,
+      "name": "Pascoe Vale",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 2.02,
+      "opponent_2022": "GRN",
+      "member_2022": "Anthony Cianflone"
+    },
+    {
+      "id": 67,
+      "name": "Point Cook",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.34,
+      "opponent_2022": "LIB",
+      "member_2022": "Mathew Hilakari"
+    },
+    {
+      "id": 68,
+      "name": "Polwarth",
+      "region": "Western Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 1.79,
+      "opponent_2022": "LAB",
+      "member_2022": "Richard Riordan"
+    },
+    {
+      "id": 69,
+      "name": "Prahran",
+      "region": "Southern Metropolitan",
+      "holder_2022": "GRN",
+      "margin_2022": 12.01,
+      "opponent_2022": "LIB",
+      "member_2022": "Sam Hibbins"
+    },
+    {
+      "id": 70,
+      "name": "Preston",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 2.09,
+      "opponent_2022": "GRN",
+      "member_2022": "Nathan Lambert"
+    },
+    {
+      "id": 71,
+      "name": "Richmond",
+      "region": "Northern Metropolitan",
+      "holder_2022": "GRN",
+      "margin_2022": 7.32,
+      "opponent_2022": "LAB",
+      "member_2022": "Gabrielle De Vietri"
+    },
+    {
+      "id": 72,
+      "name": "Ringwood",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 7.53,
+      "opponent_2022": "LIB",
+      "member_2022": "Will Fowles"
+    },
+    {
+      "id": 73,
+      "name": "Ripon",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 2.99,
+      "opponent_2022": "LIB",
+      "member_2022": "Martha Haylett"
+    },
+    {
+      "id": 74,
+      "name": "Rowville",
+      "region": "South-Eastern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 3.67,
+      "opponent_2022": "LAB",
+      "member_2022": "Kim Wells"
+    },
+    {
+      "id": 75,
+      "name": "Sandringham",
+      "region": "Southern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 5.15,
+      "opponent_2022": "LAB",
+      "member_2022": "Brad Rowswell"
+    },
+    {
+      "id": 76,
+      "name": "Shepparton",
+      "region": "Northern Victoria",
+      "holder_2022": "NAT",
+      "margin_2022": 6.79,
+      "opponent_2022": "IND",
+      "member_2022": "Kim O'Keeffe"
+    },
+    {
+      "id": 77,
+      "name": "South Barwon",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 9.8,
+      "opponent_2022": "LIB",
+      "member_2022": "Darren Cheeseman"
+    },
+    {
+      "id": 78,
+      "name": "South-West Coast",
+      "region": "Western Victoria",
+      "holder_2022": "LIB",
+      "margin_2022": 8.05,
+      "opponent_2022": "LAB",
+      "member_2022": "Roma Britnell"
+    },
+    {
+      "id": 79,
+      "name": "St Albans",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 9.56,
+      "opponent_2022": "LIB",
+      "member_2022": "Natalie Suleyman"
+    },
+    {
+      "id": 80,
+      "name": "Sunbury",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 6.41,
+      "opponent_2022": "LIB",
+      "member_2022": "Josh Bull"
+    },
+    {
+      "id": 81,
+      "name": "Sydenham",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 8.73,
+      "opponent_2022": "LIB",
+      "member_2022": "Natalie Hutchins"
+    },
+    {
+      "id": 82,
+      "name": "Tarneit",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 12.58,
+      "opponent_2022": "LIB",
+      "member_2022": "Dylan Wight"
+    },
+    {
+      "id": 83,
+      "name": "Thomastown",
+      "region": "Northern Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 16.0,
+      "opponent_2022": "LIB",
+      "member_2022": "Bronwyn Halfpenny"
+    },
+    {
+      "id": 84,
+      "name": "Warrandyte",
+      "region": "North-Eastern Metropolitan",
+      "holder_2022": "LIB",
+      "margin_2022": 4.15,
+      "opponent_2022": "LAB",
+      "member_2022": "Ryan Smith"
+    },
+    {
+      "id": 85,
+      "name": "Wendouree",
+      "region": "Western Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 13.46,
+      "opponent_2022": "LIB",
+      "member_2022": "Juliana Addison"
+    },
+    {
+      "id": 86,
+      "name": "Werribee",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 10.5,
+      "opponent_2022": "LIB",
+      "member_2022": "Tim Pallas"
+    },
+    {
+      "id": 87,
+      "name": "Williamstown",
+      "region": "Western Metropolitan",
+      "holder_2022": "LAB",
+      "margin_2022": 13.44,
+      "opponent_2022": "LIB",
+      "member_2022": "Melissa Horne"
+    },
+    {
+      "id": 88,
+      "name": "Yan Yean",
+      "region": "Northern Victoria",
+      "holder_2022": "LAB",
+      "margin_2022": 4.45,
+      "opponent_2022": "LIB",
+      "member_2022": "Lauren Kathage"
+    }
+  ]
+}
