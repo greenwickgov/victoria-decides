@@ -623,9 +623,9 @@
       "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
-      "percent_counted": 78.4,
+      "percent_counted": 79.7,
       "votes_counted": 0,
-      "updated": "2026-12-04T18:47:35+11:00",
+      "updated": "2026-12-04T20:17:31+11:00",
       "holding_party": "LAB",
       "source_margin": 14.5,
       "candidates": [],
@@ -1058,9 +1058,9 @@
       "status": "called",
       "leader_2026": "GRN",
       "leader_name": "-",
-      "percent_counted": 73.1,
+      "percent_counted": 73.3,
       "votes_counted": 0,
-      "updated": "2026-12-04T18:47:35+11:00",
+      "updated": "2026-12-04T20:32:37+11:00",
       "holding_party": "LAB",
       "source_margin": 2.1,
       "candidates": [],
@@ -1163,9 +1163,9 @@
       "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
-      "percent_counted": 83.6,
+      "percent_counted": 85.8,
       "votes_counted": 0,
-      "updated": "2026-12-04T09:03:06+11:00",
+      "updated": "2026-12-04T21:03:06+11:00",
       "holding_party": "LAB",
       "source_margin": 9.8,
       "candidates": [],
@@ -1240,7 +1240,7 @@
       "leader_name": "-",
       "percent_counted": 85.2,
       "votes_counted": 0,
-      "updated": "2026-12-04T16:02:44+11:00",
+      "updated": "2026-12-04T20:02:22+11:00",
       "holding_party": "LAB",
       "source_margin": 12.3,
       "candidates": [],
@@ -1330,7 +1330,7 @@
       "leader_name": "-",
       "percent_counted": 83.6,
       "votes_counted": 0,
-      "updated": "2026-12-04T17:47:40+11:00",
+      "updated": "2026-12-04T20:47:51+11:00",
       "holding_party": "LAB",
       "source_margin": 4.3,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-04T19:33:09+11:00",
+  "last_updated": "2026-12-04T21:03:06+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1354,28 +1354,28 @@
       {
         "name": "Liberal Party",
         "code": "LIB",
-        "votes": 1157286,
+        "votes": 1157941,
         "share": 30.8,
         "seats": 58
       },
       {
         "name": "One Nation Victoria",
         "code": "ONP",
-        "votes": 766769,
+        "votes": 767227,
         "share": 20.4,
         "seats": 1
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 675714,
+        "votes": 676129,
         "share": 18,
         "seats": 3
       },
       {
         "name": "Greens",
         "code": "GRN",
-        "votes": 550753,
+        "votes": 551055,
         "share": 14.7,
         "seats": 8
       },
@@ -1389,35 +1389,35 @@
       {
         "name": "Victorian Socialists",
         "code": "VS",
-        "votes": 147934,
+        "votes": 148005,
         "share": 3.9,
         "seats": 0
       },
       {
         "name": "Independent",
         "code": "IND",
-        "votes": 129188,
+        "votes": 129250,
         "share": 3.4,
         "seats": 0
       },
       {
         "name": "Family First Victoria",
         "code": "FFP",
-        "votes": 59249,
+        "votes": 59339,
         "share": 1.6,
         "seats": 0
       },
       {
         "name": "Animal Justice Party",
         "code": "AJP",
-        "votes": 31785,
+        "votes": 31802,
         "share": 0.9,
         "seats": 0
       },
       {
         "name": "The West Party",
         "code": "TWP",
-        "votes": 16671,
+        "votes": 16688,
         "share": 0.5,
         "seats": 0
       },
@@ -1445,7 +1445,7 @@
       {
         "name": "Socialist Alliance",
         "code": "SAL",
-        "votes": 4688,
+        "votes": 4693,
         "share": 0.1,
         "seats": 0
       },
@@ -1459,7 +1459,7 @@
       {
         "name": "The Republican Make Australia Great Again",
         "code": "MAGA",
-        "votes": 1876,
+        "votes": 1881,
         "share": 0.1,
         "seats": 0
       },
@@ -1480,14 +1480,14 @@
       {
         "name": "I'm Voting to Avoid the Fine",
         "code": "FINE",
-        "votes": 1187,
+        "votes": 1188,
         "share": 0,
         "seats": 0
       },
       {
         "name": "Free Palestine",
         "code": "FRP",
-        "votes": 1036,
+        "votes": 1037,
         "share": 0,
         "seats": 0
       },
@@ -1517,39 +1517,39 @@
       {
         "name": "Coalition",
         "code": "COAL",
-        "votes": 1338763,
+        "votes": 1339418,
         "share": 35.7,
         "seats": 69
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 766769,
+        "votes": 767227,
         "share": 20.4,
         "seats": 1
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 675714,
+        "votes": 676129,
         "share": 18,
         "seats": 3
       },
       {
         "name": "The Greens",
         "code": "GRN",
-        "votes": 550753,
+        "votes": 551055,
         "share": 14.7,
         "seats": 8
       },
       {
         "name": "Others",
         "code": "OTH",
-        "votes": 420372,
+        "votes": 420641,
         "share": 11.2,
         "seats": 0
       }
     ]
   },
-  "party_updated": "2026-12-04T19:33:09+11:00"
+  "party_updated": "2026-12-04T21:03:06+11:00"
 }
