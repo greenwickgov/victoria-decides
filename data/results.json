@@ -368,9 +368,9 @@
       "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
-      "percent_counted": 87.9,
+      "percent_counted": 90.4,
       "votes_counted": 0,
-      "updated": "2026-12-05T16:32:32+11:00",
+      "updated": "2026-12-06T09:18:00+11:00",
       "holding_party": "LAB",
       "source_margin": 9,
       "candidates": [],
@@ -1000,7 +1000,7 @@
       "leader_name": "-",
       "percent_counted": 89.3,
       "votes_counted": 0,
-      "updated": "2026-12-05T18:47:19+11:00",
+      "updated": "2026-12-06T09:02:50+11:00",
       "holding_party": "LAB",
       "source_margin": 2,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-05T20:47:25+11:00",
+  "last_updated": "2026-12-06T09:18:00+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1354,28 +1354,28 @@
       {
         "name": "Liberal Party",
         "code": "LIB",
-        "votes": 1199220,
+        "votes": 1199714,
         "share": 30.8,
         "seats": 58
       },
       {
         "name": "One Nation Victoria",
         "code": "ONP",
-        "votes": 794671,
+        "votes": 794856,
         "share": 20.4,
         "seats": 1
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 698848,
+        "votes": 699063,
         "share": 18,
         "seats": 3
       },
       {
         "name": "Greens",
         "code": "GRN",
-        "votes": 575184,
+        "votes": 575394,
         "share": 14.8,
         "seats": 8
       },
@@ -1389,7 +1389,7 @@
       {
         "name": "Victorian Socialists",
         "code": "VS",
-        "votes": 154234,
+        "votes": 154310,
         "share": 4,
         "seats": 0
       },
@@ -1410,7 +1410,7 @@
       {
         "name": "Animal Justice Party",
         "code": "AJP",
-        "votes": 33257,
+        "votes": 33278,
         "share": 0.9,
         "seats": 0
       },
@@ -1424,7 +1424,7 @@
       {
         "name": "Libertarian Party",
         "code": "LDP",
-        "votes": 9669,
+        "votes": 9678,
         "share": 0.3,
         "seats": 0
       },
@@ -1517,39 +1517,39 @@
       {
         "name": "Coalition",
         "code": "COAL",
-        "votes": 1384887,
+        "votes": 1385381,
         "share": 35.6,
         "seats": 69
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 794671,
+        "votes": 794856,
         "share": 20.4,
         "seats": 1
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 698848,
+        "votes": 699063,
         "share": 18,
         "seats": 3
       },
       {
         "name": "The Greens",
         "code": "GRN",
-        "votes": 575184,
+        "votes": 575394,
         "share": 14.8,
         "seats": 8
       },
       {
         "name": "Others",
         "code": "OTH",
-        "votes": 436916,
+        "votes": 437022,
         "share": 11.2,
         "seats": 0
       }
     ]
   },
-  "party_updated": "2026-12-05T20:47:25+11:00"
+  "party_updated": "2026-12-06T09:18:00+11:00"
 }
