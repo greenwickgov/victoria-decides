@@ -5,12 +5,12 @@
   "status_label": "AWAITING PUBLISHED RESULTS",
   "seats": {
     "LAB": 3,
-    "COAL": 71,
+    "COAL": 72,
     "GRN": 8,
-    "ONP": 1,
+    "ONP": 2,
     "OTH": 0
   },
-  "seats_called": 83,
+  "seats_called": 85,
   "seats_counted": 88,
   "seats_total": 88,
   "seats_for_majority": 45,
@@ -40,7 +40,7 @@
       "leader_name": "-",
       "percent_counted": 92.6,
       "votes_counted": 0,
-      "updated": "2026-12-11T13:04:54+11:00",
+      "updated": "2026-12-12T09:02:34+11:00",
       "holding_party": "LAB",
       "source_margin": 6.2,
       "candidates": [],
@@ -83,9 +83,9 @@
       "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
-      "percent_counted": 93.4,
+      "percent_counted": 93.3,
       "votes_counted": 0,
-      "updated": "2026-12-11T13:02:47+11:00",
+      "updated": "2026-12-12T13:30:24+11:00",
       "holding_party": "LAB",
       "source_margin": 8.5,
       "candidates": [],
@@ -115,7 +115,7 @@
       "leader_name": "-",
       "percent_counted": 92.8,
       "votes_counted": 0,
-      "updated": "2026-12-11T15:02:26+11:00",
+      "updated": "2026-12-12T14:03:13+11:00",
       "holding_party": "LAB",
       "source_margin": 10.8,
       "candidates": [],
@@ -130,7 +130,7 @@
       "leader_name": "-",
       "percent_counted": 91.7,
       "votes_counted": 0,
-      "updated": "2026-12-10T12:03:11+11:00",
+      "updated": "2026-12-12T15:10:03+11:00",
       "holding_party": "LAB",
       "source_margin": 14.6,
       "candidates": [],
@@ -145,7 +145,7 @@
       "leader_name": "-",
       "percent_counted": 93.1,
       "votes_counted": 0,
-      "updated": "2026-12-11T16:24:53+11:00",
+      "updated": "2026-12-12T09:02:34+11:00",
       "holding_party": "LAB",
       "source_margin": 8,
       "candidates": [],
@@ -220,7 +220,7 @@
       "leader_name": "-",
       "percent_counted": 90.2,
       "votes_counted": 0,
-      "updated": "2026-12-11T12:02:53+11:00",
+      "updated": "2026-12-12T11:04:03+11:00",
       "holding_party": "GRN",
       "source_margin": 13.5,
       "candidates": [],
@@ -250,7 +250,7 @@
       "leader_name": "-",
       "percent_counted": 92.3,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-12T10:33:26+11:00",
       "holding_party": "LAB",
       "source_margin": 12.7,
       "candidates": [],
@@ -265,7 +265,7 @@
       "leader_name": "-",
       "percent_counted": 91.4,
       "votes_counted": 0,
-      "updated": "2026-12-11T22:42:28+11:00",
+      "updated": "2026-12-12T09:02:34+11:00",
       "holding_party": "LAB",
       "source_margin": 9.8,
       "candidates": [],
@@ -340,7 +340,7 @@
       "leader_name": "-",
       "percent_counted": 87.5,
       "votes_counted": 0,
-      "updated": "2026-12-11T14:02:33+11:00",
+      "updated": "2026-12-12T19:02:51+11:00",
       "holding_party": "LAB",
       "source_margin": 18.3,
       "candidates": [],
@@ -395,12 +395,12 @@
     {
       "name": "Eureka",
       "code": "EURE",
-      "status": "counting",
+      "status": "called",
       "leader_2026": "ONP",
       "leader_name": "-",
       "percent_counted": 92.9,
       "votes_counted": 0,
-      "updated": "2026-12-11T17:02:51+11:00",
+      "updated": "2026-12-12T14:08:15+11:00",
       "holding_party": "LAB",
       "source_margin": 7.2,
       "candidates": [],
@@ -445,7 +445,7 @@
       "leader_name": "-",
       "percent_counted": 89.7,
       "votes_counted": 0,
-      "updated": "2026-12-11T22:44:03+11:00",
+      "updated": "2026-12-12T09:02:34+11:00",
       "holding_party": "LAB",
       "source_margin": 4.2,
       "candidates": [],
@@ -460,7 +460,7 @@
       "leader_name": "-",
       "percent_counted": 89.5,
       "votes_counted": 0,
-      "updated": "2026-12-11T22:44:15+11:00",
+      "updated": "2026-12-12T18:02:20+11:00",
       "holding_party": "LAB",
       "source_margin": 8.7,
       "candidates": [],
@@ -535,7 +535,7 @@
       "leader_name": "-",
       "percent_counted": 86.2,
       "votes_counted": 0,
-      "updated": "2026-12-11T19:02:42+11:00",
+      "updated": "2026-12-12T20:03:54+11:00",
       "holding_party": "LAB",
       "source_margin": 7.1,
       "candidates": [],
@@ -655,7 +655,7 @@
       "leader_name": "-",
       "percent_counted": 88.3,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-12T16:07:17+11:00",
       "holding_party": "LAB",
       "source_margin": 18.4,
       "candidates": [],
@@ -685,7 +685,7 @@
       "leader_name": "-",
       "percent_counted": 93.6,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-12T18:02:20+11:00",
       "holding_party": "LAB",
       "source_margin": 9.5,
       "candidates": [],
@@ -700,7 +700,7 @@
       "leader_name": "-",
       "percent_counted": 92.1,
       "votes_counted": 0,
-      "updated": "2026-12-11T19:21:01+11:00",
+      "updated": "2026-12-12T09:02:34+11:00",
       "holding_party": "LIB",
       "source_margin": 8.1,
       "candidates": [],
@@ -730,7 +730,7 @@
       "leader_name": "-",
       "percent_counted": 87.4,
       "votes_counted": 0,
-      "updated": "2026-12-11T17:02:51+11:00",
+      "updated": "2026-12-12T17:02:48+11:00",
       "holding_party": "LAB",
       "source_margin": 4.6,
       "candidates": [],
@@ -805,7 +805,7 @@
       "leader_name": "-",
       "percent_counted": 92.9,
       "votes_counted": 0,
-      "updated": "2026-12-11T11:02:18+11:00",
+      "updated": "2026-12-12T11:07:39+11:00",
       "holding_party": "LIB",
       "source_margin": 0.7,
       "candidates": [],
@@ -970,7 +970,7 @@
       "leader_name": "-",
       "percent_counted": 90.5,
       "votes_counted": 0,
-      "updated": "2026-12-11T11:02:18+11:00",
+      "updated": "2026-12-12T18:03:05+11:00",
       "holding_party": "NAT",
       "source_margin": 17.8,
       "candidates": [],
@@ -985,7 +985,7 @@
       "leader_name": "-",
       "percent_counted": 91.6,
       "votes_counted": 0,
-      "updated": "2026-12-11T18:02:56+11:00",
+      "updated": "2026-12-12T19:03:06+11:00",
       "holding_party": "LAB",
       "source_margin": 0.4,
       "candidates": [],
@@ -1060,7 +1060,7 @@
       "leader_name": "-",
       "percent_counted": 89.5,
       "votes_counted": 0,
-      "updated": "2026-12-11T11:02:18+11:00",
+      "updated": "2026-12-12T19:04:02+11:00",
       "holding_party": "LAB",
       "source_margin": 2.1,
       "candidates": [],
@@ -1205,12 +1205,12 @@
     {
       "name": "Sunbury",
       "code": "SUNB",
-      "status": "counting",
+      "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
       "percent_counted": 92.4,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-12T21:49:20+11:00",
       "holding_party": "LAB",
       "source_margin": 6.4,
       "candidates": [],
@@ -1315,7 +1315,7 @@
       "leader_name": "-",
       "percent_counted": 91.7,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-12T10:34:38+11:00",
       "holding_party": "LAB",
       "source_margin": 13.4,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-11T22:44:15+11:00",
+  "last_updated": "2026-12-12T21:49:20+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1354,91 +1354,91 @@
       {
         "name": "Liberal Party",
         "code": "LIB",
-        "votes": 1243798,
+        "votes": 1243814,
         "share": 30.6,
-        "seats": 60
+        "seats": 61
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831100,
+        "votes": 831061,
         "share": 20.5,
-        "seats": 1
+        "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728309,
+        "votes": 728184,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "Greens",
         "code": "GRN",
-        "votes": 610422,
+        "votes": 610434,
         "share": 15,
         "seats": 8
       },
       {
         "name": "Nationals",
         "code": "NAT",
-        "votes": 188551,
+        "votes": 188561,
         "share": 4.7,
         "seats": 11
       },
       {
         "name": "Victorian Socialists",
         "code": "VS",
-        "votes": 163760,
+        "votes": 163713,
         "share": 4,
         "seats": 0
       },
       {
         "name": "Independent",
         "code": "IND",
-        "votes": 137802,
+        "votes": 137759,
         "share": 3.4,
         "seats": 0
       },
       {
         "name": "Family First Victoria",
         "code": "FFP",
-        "votes": 65154,
+        "votes": 65134,
         "share": 1.6,
         "seats": 0
       },
       {
         "name": "Animal Justice Party",
         "code": "AJP",
-        "votes": 34890,
+        "votes": 34870,
         "share": 0.9,
         "seats": 0
       },
       {
         "name": "The West Party",
         "code": "TWP",
-        "votes": 17816,
+        "votes": 17804,
         "share": 0.4,
         "seats": 0
       },
       {
         "name": "Libertarian Party",
         "code": "LDP",
-        "votes": 10154,
+        "votes": 10153,
         "share": 0.3,
         "seats": 0
       },
       {
         "name": "Legalise Cannabis Victoria",
         "code": "LCA",
-        "votes": 7363,
+        "votes": 7358,
         "share": 0.2,
         "seats": 0
       },
       {
         "name": "Democratic Labour Party",
         "code": "DLP",
-        "votes": 5269,
+        "votes": 5267,
         "share": 0.1,
         "seats": 0
       },
@@ -1459,14 +1459,14 @@
       {
         "name": "The Republican Make Australia Great Again",
         "code": "MAGA",
-        "votes": 2090,
+        "votes": 2086,
         "share": 0.1,
         "seats": 0
       },
       {
         "name": "Australian Citizens Party",
         "code": "CIT",
-        "votes": 1982,
+        "votes": 1969,
         "share": 0.1,
         "seats": 0
       },
@@ -1494,7 +1494,7 @@
       {
         "name": "Climate Action Now",
         "code": "CAN",
-        "votes": 559,
+        "votes": 557,
         "share": 0,
         "seats": 0
       },
@@ -1517,39 +1517,39 @@
       {
         "name": "Coalition",
         "code": "COAL",
-        "votes": 1432349,
+        "votes": 1432375,
         "share": 35.3,
-        "seats": 71
+        "seats": 72
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831100,
+        "votes": 831061,
         "share": 20.5,
-        "seats": 1
+        "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728309,
+        "votes": 728184,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "The Greens",
         "code": "GRN",
-        "votes": 610422,
+        "votes": 610434,
         "share": 15,
         "seats": 8
       },
       {
         "name": "Others",
         "code": "OTH",
-        "votes": 458664,
+        "votes": 458495,
         "share": 11.3,
         "seats": 0
       }
     ]
   },
-  "party_updated": "2026-12-11T22:44:15+11:00"
+  "party_updated": "2026-12-12T21:49:20+11:00"
 }
