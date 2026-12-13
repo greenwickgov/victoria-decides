@@ -5,12 +5,12 @@
   "status_label": "AWAITING PUBLISHED RESULTS",
   "seats": {
     "LAB": 3,
-    "COAL": 72,
-    "GRN": 8,
+    "COAL": 73,
+    "GRN": 9,
     "ONP": 2,
     "OTH": 0
   },
-  "seats_called": 85,
+  "seats_called": 87,
   "seats_counted": 88,
   "seats_total": 88,
   "seats_for_majority": 45,
@@ -95,12 +95,12 @@
     {
       "name": "Benambra",
       "code": "BENA",
-      "status": "counting",
+      "status": "called",
       "leader_2026": "LIB",
       "leader_name": "-",
-      "percent_counted": 90.1,
+      "percent_counted": 90,
       "votes_counted": 0,
-      "updated": "2026-12-11T17:02:51+11:00",
+      "updated": "2026-12-13T09:03:11+11:00",
       "holding_party": "LIB",
       "source_margin": 13.3,
       "candidates": [],
@@ -200,12 +200,12 @@
     {
       "name": "Broadmeadows",
       "code": "BROA",
-      "status": "counting",
+      "status": "called",
       "leader_2026": "GRN",
       "leader_name": "-",
       "percent_counted": 85.3,
       "votes_counted": 0,
-      "updated": "2026-12-11T10:02:45+11:00",
+      "updated": "2026-12-13T08:43:09+11:00",
       "holding_party": "LAB",
       "source_margin": 15.5,
       "candidates": [],
@@ -430,7 +430,7 @@
       "leader_name": "-",
       "percent_counted": 93.7,
       "votes_counted": 0,
-      "updated": "2026-12-11T17:11:00+11:00",
+      "updated": "2026-12-13T12:13:01+11:00",
       "holding_party": "LIB",
       "source_margin": 5.4,
       "candidates": [],
@@ -445,7 +445,7 @@
       "leader_name": "-",
       "percent_counted": 89.7,
       "votes_counted": 0,
-      "updated": "2026-12-12T09:02:34+11:00",
+      "updated": "2026-12-13T12:36:08+11:00",
       "holding_party": "LAB",
       "source_margin": 4.2,
       "candidates": [],
@@ -685,7 +685,7 @@
       "leader_name": "-",
       "percent_counted": 93.6,
       "votes_counted": 0,
-      "updated": "2026-12-12T18:02:20+11:00",
+      "updated": "2026-12-13T12:37:13+11:00",
       "holding_party": "LAB",
       "source_margin": 9.5,
       "candidates": [],
@@ -970,7 +970,7 @@
       "leader_name": "-",
       "percent_counted": 90.5,
       "votes_counted": 0,
-      "updated": "2026-12-12T18:03:05+11:00",
+      "updated": "2026-12-13T12:29:03+11:00",
       "holding_party": "NAT",
       "source_margin": 17.8,
       "candidates": [],
@@ -1000,7 +1000,7 @@
       "leader_name": "-",
       "percent_counted": 90.8,
       "votes_counted": 0,
-      "updated": "2026-12-11T11:02:18+11:00",
+      "updated": "2026-12-13T12:37:48+11:00",
       "holding_party": "LAB",
       "source_margin": 2,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-12T21:49:20+11:00",
+  "last_updated": "2026-12-13T12:37:48+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1354,30 +1354,30 @@
       {
         "name": "Liberal Party",
         "code": "LIB",
-        "votes": 1243814,
+        "votes": 1243815,
         "share": 30.6,
-        "seats": 61
+        "seats": 62
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831061,
+        "votes": 831049,
         "share": 20.5,
         "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728184,
+        "votes": 728180,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "Greens",
         "code": "GRN",
-        "votes": 610434,
+        "votes": 610435,
         "share": 15,
-        "seats": 8
+        "seats": 9
       },
       {
         "name": "Nationals",
@@ -1396,14 +1396,14 @@
       {
         "name": "Independent",
         "code": "IND",
-        "votes": 137759,
+        "votes": 137760,
         "share": 3.4,
         "seats": 0
       },
       {
         "name": "Family First Victoria",
         "code": "FFP",
-        "votes": 65134,
+        "votes": 65131,
         "share": 1.6,
         "seats": 0
       },
@@ -1424,7 +1424,7 @@
       {
         "name": "Libertarian Party",
         "code": "LDP",
-        "votes": 10153,
+        "votes": 10155,
         "share": 0.3,
         "seats": 0
       },
@@ -1517,30 +1517,30 @@
       {
         "name": "Coalition",
         "code": "COAL",
-        "votes": 1432375,
+        "votes": 1432376,
         "share": 35.3,
-        "seats": 72
+        "seats": 73
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831061,
+        "votes": 831049,
         "share": 20.5,
         "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728184,
+        "votes": 728180,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "The Greens",
         "code": "GRN",
-        "votes": 610434,
+        "votes": 610435,
         "share": 15,
-        "seats": 8
+        "seats": 9
       },
       {
         "name": "Others",
@@ -1551,5 +1551,5 @@
       }
     ]
   },
-  "party_updated": "2026-12-12T21:49:20+11:00"
+  "party_updated": "2026-12-13T12:37:48+11:00"
 }
