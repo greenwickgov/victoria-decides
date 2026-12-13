@@ -5,12 +5,12 @@
   "status_label": "AWAITING PUBLISHED RESULTS",
   "seats": {
     "LAB": 3,
-    "COAL": 73,
+    "COAL": 74,
     "GRN": 9,
     "ONP": 2,
     "OTH": 0
   },
-  "seats_called": 87,
+  "seats_called": 88,
   "seats_counted": 88,
   "seats_total": 88,
   "seats_for_majority": 45,
@@ -205,7 +205,7 @@
       "leader_name": "-",
       "percent_counted": 85.3,
       "votes_counted": 0,
-      "updated": "2026-12-13T08:43:09+11:00",
+      "updated": "2026-12-13T14:19:02+11:00",
       "holding_party": "LAB",
       "source_margin": 15.5,
       "candidates": [],
@@ -725,12 +725,12 @@
     {
       "name": "Melton",
       "code": "MELT",
-      "status": "counting",
-      "leader_2026": "ONP",
+      "status": "called",
+      "leader_2026": "LIB",
       "leader_name": "-",
       "percent_counted": 87.4,
       "votes_counted": 0,
-      "updated": "2026-12-12T17:02:48+11:00",
+      "updated": "2026-12-13T16:09:04+11:00",
       "holding_party": "LAB",
       "source_margin": 4.6,
       "candidates": [],
@@ -938,9 +938,9 @@
       "status": "called",
       "leader_2026": "GRN",
       "leader_name": "-",
-      "percent_counted": 92.2,
+      "percent_counted": 91.9,
       "votes_counted": 0,
-      "updated": "2026-12-11T11:02:18+11:00",
+      "updated": "2026-12-13T20:03:03+11:00",
       "holding_party": "LAB",
       "source_margin": 0.2,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-13T12:37:48+11:00",
+  "last_updated": "2026-12-13T20:03:03+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1354,28 +1354,28 @@
       {
         "name": "Liberal Party",
         "code": "LIB",
-        "votes": 1243815,
+        "votes": 1243797,
         "share": 30.6,
-        "seats": 62
+        "seats": 63
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831049,
+        "votes": 831030,
         "share": 20.5,
         "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728180,
+        "votes": 728150,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "Greens",
         "code": "GRN",
-        "votes": 610435,
+        "votes": 610376,
         "share": 15,
         "seats": 9
       },
@@ -1389,42 +1389,42 @@
       {
         "name": "Victorian Socialists",
         "code": "VS",
-        "votes": 163713,
+        "votes": 163679,
         "share": 4,
         "seats": 0
       },
       {
         "name": "Independent",
         "code": "IND",
-        "votes": 137760,
+        "votes": 137740,
         "share": 3.4,
         "seats": 0
       },
       {
         "name": "Family First Victoria",
         "code": "FFP",
-        "votes": 65131,
+        "votes": 65121,
         "share": 1.6,
         "seats": 0
       },
       {
         "name": "Animal Justice Party",
         "code": "AJP",
-        "votes": 34870,
+        "votes": 34866,
         "share": 0.9,
         "seats": 0
       },
       {
         "name": "The West Party",
         "code": "TWP",
-        "votes": 17804,
+        "votes": 17798,
         "share": 0.4,
         "seats": 0
       },
       {
         "name": "Libertarian Party",
         "code": "LDP",
-        "votes": 10155,
+        "votes": 10154,
         "share": 0.3,
         "seats": 0
       },
@@ -1445,7 +1445,7 @@
       {
         "name": "Socialist Alliance",
         "code": "SAL",
-        "votes": 5156,
+        "votes": 5151,
         "share": 0.1,
         "seats": 0
       },
@@ -1480,7 +1480,7 @@
       {
         "name": "I'm Voting to Avoid the Fine",
         "code": "FINE",
-        "votes": 1397,
+        "votes": 1395,
         "share": 0,
         "seats": 0
       },
@@ -1517,39 +1517,39 @@
       {
         "name": "Coalition",
         "code": "COAL",
-        "votes": 1432376,
+        "votes": 1432358,
         "share": 35.3,
-        "seats": 73
+        "seats": 74
       },
       {
         "name": "One Nation",
         "code": "ONP",
-        "votes": 831049,
+        "votes": 831030,
         "share": 20.5,
         "seats": 2
       },
       {
         "name": "Labor Party",
         "code": "LAB",
-        "votes": 728180,
+        "votes": 728150,
         "share": 17.9,
         "seats": 3
       },
       {
         "name": "The Greens",
         "code": "GRN",
-        "votes": 610435,
+        "votes": 610376,
         "share": 15,
         "seats": 9
       },
       {
         "name": "Others",
         "code": "OTH",
-        "votes": 458495,
+        "votes": 458413,
         "share": 11.3,
         "seats": 0
       }
     ]
   },
-  "party_updated": "2026-12-13T12:37:48+11:00"
+  "party_updated": "2026-12-13T20:03:03+11:00"
 }
