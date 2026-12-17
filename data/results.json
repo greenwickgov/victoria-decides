@@ -640,7 +640,7 @@
       "leader_name": "-",
       "percent_counted": 90.3,
       "votes_counted": 0,
-      "updated": "2026-12-16T17:03:04+11:00",
+      "updated": "2026-12-17T17:43:40+11:00",
       "holding_party": "LAB",
       "source_margin": 15.9,
       "candidates": [],
@@ -1338,7 +1338,7 @@
       "source_url": "https://www.abc.net.au/news/elections/vic/2026/results"
     }
   ],
-  "last_updated": "2026-12-16T17:03:04+11:00",
+  "last_updated": "2026-12-17T17:43:40+11:00",
   "source": "ABC News election results",
   "source_url": "https://www.abc.net.au/news/elections/vic/2026/results",
   "last_updated_source": "Public structured results. Seat calls are the source’s assessment; only seats marked declared are final.",
@@ -1551,5 +1551,5 @@
       }
     ]
   },
-  "party_updated": "2026-12-16T17:03:04+11:00"
+  "party_updated": "2026-12-17T17:43:40+11:00"
 }
